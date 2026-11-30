@@ -264,7 +264,7 @@
                   </div>
                   <div class="col-md-3">
                     <label class="form-label fw-semibold">요청자</label>
-                    <div class="form-control-plaintext">김본사</div> <!-- TODO: 로그인 사용자 -->
+                    <div class="form-control-plaintext" th:text="${loginUser.userName}">요청자</div>
                   </div>
                   <div class="col-12 d-none" id="disDetailWrap">
                     <label for="disDetail" class="form-label fw-semibold">상세 사유 (직접 입력)</label>

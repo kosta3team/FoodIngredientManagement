@@ -7,6 +7,7 @@ import kr.swdl.foodingredientmanagement.controller.response.HQInventoryListRespo
 import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryDetailResponseDTO;
 import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryListResponseDTO;
 import kr.swdl.foodingredientmanagement.dto.InventoryDisposalRequestDTO;
+import kr.swdl.foodingredientmanagement.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.repository.vo.InventoryListVO;
 import kr.swdl.foodingredientmanagement.repository.vo.InventoryOrderVO;
 import kr.swdl.foodingredientmanagement.repository.vo.InventoryUsageListVO;
@@ -24,6 +25,10 @@ import java.util.List;
 public class InventoryServiceTest {
     @Autowired
     private InventoryService inventoryService;
+
+    // 테스트용 로그인 사용자
+    private final UserDTO storeUser = UserDTO.builder().userId(5L).role("STORE").storeId(2L).build();   // 이홍대(홍대점)
+    private final UserDTO hqUser = UserDTO.builder().userId(2L).role("HQ").build();                      // 김본사
 
     @Test
     public void 본사_전체_재고_목록_조회_성공() {
@@ -274,7 +279,7 @@ public class InventoryServiceTest {
     @Test
     public void 직영점_재고_목록_페이징_조회_성공() {
         PageInfo<StoreInventoryListResponseDTO> page =
-                inventoryService.getStoreInventoryList(new StoreInventorySearchRequestDTO(), 1);
+                inventoryService.getStoreInventoryList(2L, new StoreInventorySearchRequestDTO(), 1);
 
         Assertions.assertEquals(10, page.getList().size());
         Assertions.assertTrue(page.getPages() >= 2);
@@ -283,14 +288,14 @@ public class InventoryServiceTest {
 
     @Test
     public void 직영점_재고_상세_조회_성공() {
-        StoreInventoryDetailResponseDTO detail = inventoryService.getStoreInventoryDetail(1L);
+        StoreInventoryDetailResponseDTO detail = inventoryService.getStoreInventoryDetail(2L, 1L);
         Assertions.assertNotNull(detail);
         log.info("{}", detail);
     }
 
     @Test
     public void 직영점_재고_상세_조회_실패() {
-        StoreInventoryDetailResponseDTO detail = inventoryService.getStoreInventoryDetail(99999L);
+        StoreInventoryDetailResponseDTO detail = inventoryService.getStoreInventoryDetail(2L, 99999L);
         Assertions.assertNull(detail);
     }
 
@@ -306,7 +311,7 @@ public class InventoryServiceTest {
         InventoryDisposalRequestDTO request = new InventoryDisposalRequestDTO();
         request.setIngredientId(3L);
         request.setOrderDetailId(99999L);   // 우리 매장 목록에 없는 입고 건
-        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addStoreDisposal(request));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addStoreDisposal(storeUser, request));
     }
 
     @Test
@@ -319,7 +324,7 @@ public class InventoryServiceTest {
         request.setDisposalReason("직접 입력");
         request.setDisposalDetailReason("   ");
 
-        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addStoreDisposal(request));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addStoreDisposal(storeUser, request));
     }
 
     @Test
@@ -327,7 +332,7 @@ public class InventoryServiceTest {
         InventoryDisposalRequestDTO request = new InventoryDisposalRequestDTO();
         request.setIngredientId(3L);
         request.setOrderDetailId(1L);
-        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addHqDisposal(request));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addHqDisposal(hqUser, request));
     }
 
     @Test
@@ -338,7 +343,7 @@ public class InventoryServiceTest {
         request.setStoreId(1L);
         request.setIngredientId(3L);
         request.setOrderDetailId(orderDetailId);
-        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addHqDisposal(request));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addHqDisposal(hqUser, request));
     }
 }
 

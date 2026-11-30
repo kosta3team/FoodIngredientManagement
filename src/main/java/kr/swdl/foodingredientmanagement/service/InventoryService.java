@@ -8,6 +8,7 @@ import kr.swdl.foodingredientmanagement.controller.response.*;
 import kr.swdl.foodingredientmanagement.dto.DisposalDTO;
 import kr.swdl.foodingredientmanagement.dto.InventoryBatchResponseDTO;
 import kr.swdl.foodingredientmanagement.dto.InventoryDisposalRequestDTO;
+import kr.swdl.foodingredientmanagement.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.repository.DisposalCategoryRepository;
 import kr.swdl.foodingredientmanagement.repository.vo.InventoryBatchVO;
 import kr.swdl.foodingredientmanagement.repository.vo.InventoryListVO;
@@ -164,8 +165,7 @@ public class InventoryService {
     }
 
     // 직영점 재고 목록 (화면용)
-    public PageInfo<StoreInventoryListResponseDTO> getStoreInventoryList(StoreInventorySearchRequestDTO request, int page) {
-        Long storeId = 2L;   // TODO: 로그인 세션 생기면 교체
+    public PageInfo<StoreInventoryListResponseDTO> getStoreInventoryList(Long storeId, StoreInventorySearchRequestDTO request, int page) {
         PageHelper.startPage(page, PAGE_SIZE);
         List<InventoryListVO> list = getStoreInventoryList(storeId, request.getSubCategoryName(), request.getIngredientName());
 
@@ -187,8 +187,7 @@ public class InventoryService {
     }
 
     // 직영점 재고 상세
-    public StoreInventoryDetailResponseDTO getStoreInventoryDetail(Long ingredientId) {
-        Long storeId = 2L;   // TODO: 로그인 세션 생기면 교체
+    public StoreInventoryDetailResponseDTO getStoreInventoryDetail(Long storeId, Long ingredientId) {
         InventoryListVO detail = getInventoryDetail(storeId, ingredientId);
         if (detail == null) return null;
 
@@ -237,28 +236,29 @@ public class InventoryService {
 
 
 
-    // 직영점 폐기 요청 (내 매장, 요청자 = 직영점 직원 → 상태 '대기')
-    public void addStoreDisposal(InventoryDisposalRequestDTO request) {
-        addDisposal(2L, 5L, request);   // TODO: 로그인 세션 (매장 2, 이홍대)
+    public void addStoreDisposal(UserDTO user, InventoryDisposalRequestDTO request) {
+        if (!"STORE".equals(user.getRole()) || user.getStoreId() == null) {
+            throw new IllegalArgumentException("직영점 직원만 폐기 요청할 수 있습니다.");
+        }
+        addDisposal(user.getStoreId(), user.getUserId(), request);
     }
 
-    // 본사 폐기 등록 (선택한 직영점, 요청자 = 본사 → 바로 '승인')
-    public void addHqDisposal(InventoryDisposalRequestDTO request) {
+    public void addHqDisposal(UserDTO user, InventoryDisposalRequestDTO request) {
+        if (!user.getRole().startsWith("HQ")) {
+            throw new IllegalArgumentException("본사 직원만 폐기 등록할 수 있습니다.");
+        }
         if (request.getStoreId() == null) {
             throw new IllegalArgumentException("직영점 정보가 없습니다.");
         }
-        addDisposal(request.getStoreId(), 2L, request);   // TODO: 로그인 사용자 (김본사, HQ)
+        addDisposal(request.getStoreId(), user.getUserId(), request);
     }
 
-    // 폐기 공통: 입고 건 확인 → 사유 검증 → 팀원 addDisposal 호출
     private void addDisposal(Long storeId, Long reqUserId, InventoryDisposalRequestDTO request) {
-        // 그 매장의, 그 식재료의, 남은 수량이 있는 입고 건인지 확인
         InventoryBatchVO batch = inventoryRepository.getInventoryBatchList(storeId, request.getIngredientId()).stream()
                 .filter(b -> b.getOrderDetailId().equals(request.getOrderDetailId()))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("폐기할 수 없는 입고 건입니다."));
 
-        // 폐기사유가 '직접 입력'이면 상세 사유 필수, 아니면 상세 사유 저장 안 함
         String detail = null;
         if ("직접 입력".equals(request.getDisposalReason())) {
             detail = request.getDisposalDetailReason() == null ? "" : request.getDisposalDetailReason().trim();
@@ -280,7 +280,6 @@ public class InventoryService {
         disposalService.addDisposal(request.getOrderDetailId(), disposal);
     }
 
-    // 폐기용 입고 건 목록
     public List<InventoryBatchResponseDTO> getInventoryBatchList(Long storeId, Long ingredientId) {
         return inventoryRepository.getInventoryBatchList(storeId, ingredientId).stream()
                 .map(vo -> InventoryBatchResponseDTO.builder()

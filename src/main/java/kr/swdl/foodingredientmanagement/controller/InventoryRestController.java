@@ -9,6 +9,8 @@ import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryDetail
 import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryListResponseDTO;
 import kr.swdl.foodingredientmanagement.dto.InventoryBatchResponseDTO;
 import kr.swdl.foodingredientmanagement.dto.InventoryDisposalRequestDTO;
+import kr.swdl.foodingredientmanagement.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.security.util.AuthUser;
 import kr.swdl.foodingredientmanagement.service.InventoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -49,29 +51,35 @@ public class InventoryRestController {
     // 직영점
     // 직영점 재고 목록 (검색 + 페이징)
     @GetMapping("/store/inventory/list")
-    public PageInfo<StoreInventoryListResponseDTO> getStoreInventoryList(@ModelAttribute StoreInventorySearchRequestDTO request,
+    public PageInfo<StoreInventoryListResponseDTO> getStoreInventoryList(@AuthUser UserDTO user,
+                                                                         @ModelAttribute StoreInventorySearchRequestDTO request,
                                                                          @RequestParam(defaultValue = "1") int page) {
-        return inventoryService.getStoreInventoryList(request, page);
+        return inventoryService.getStoreInventoryList(user.getStoreId(), request, page);
     }
 
     // 직영점 재고 상세
     @GetMapping("/store/inventory/detail")
-    public ResponseEntity<StoreInventoryDetailResponseDTO> getStoreInventoryDetail(@RequestParam Long ingredientId) {
-        StoreInventoryDetailResponseDTO detail = inventoryService.getStoreInventoryDetail(ingredientId);
+    public ResponseEntity<StoreInventoryDetailResponseDTO> getStoreInventoryDetail(@AuthUser UserDTO user,
+                                                                                   @RequestParam Long ingredientId) {
+        StoreInventoryDetailResponseDTO detail = inventoryService.getStoreInventoryDetail(user.getStoreId(), ingredientId);
         return detail == null ? ResponseEntity.notFound().build() : ResponseEntity.ok(detail);
     }
 
     // 직영점 폐기 요청
     @PostMapping("/store/inventory/disposal")
-    public ResponseEntity<Void> addStoreDisposal(@RequestBody InventoryDisposalRequestDTO request) {
-        inventoryService.addStoreDisposal(request);
+    public ResponseEntity<Void> addStoreDisposal(@AuthUser UserDTO user,
+                                                 @RequestBody InventoryDisposalRequestDTO request) {
+        inventoryService.addStoreDisposal(user, request);
         return ResponseEntity.ok().build();
     }
+
     // 폐기용 입고 건 목록
     @GetMapping("/inventory/batches")
-    public List<InventoryBatchResponseDTO> getInventoryBatchList(@RequestParam Long storeId,
+    public List<InventoryBatchResponseDTO> getInventoryBatchList(@AuthUser UserDTO user,
+                                                                 @RequestParam Long storeId,
                                                                  @RequestParam Long ingredientId) {
-        return inventoryService.getInventoryBatchList(storeId, ingredientId);
+        Long target = "STORE".equals(user.getRole()) ? user.getStoreId() : storeId;
+        return inventoryService.getInventoryBatchList(target, ingredientId);
     }
 
     // 폐기유형 목록
@@ -88,8 +96,9 @@ public class InventoryRestController {
 
     // 본사 폐기 등록
     @PostMapping("/inventory/disposal")
-    public ResponseEntity<Void> addHqDisposal(@RequestBody InventoryDisposalRequestDTO request) {
-        inventoryService.addHqDisposal(request);
+    public ResponseEntity<Void> addHqDisposal(@AuthUser UserDTO user,
+                                              @RequestBody InventoryDisposalRequestDTO request) {
+        inventoryService.addHqDisposal(user, request);
         return ResponseEntity.ok().build();
     }
 }
