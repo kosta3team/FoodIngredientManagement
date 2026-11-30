@@ -497,7 +497,7 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             alert(
-                `발주 등록이 완료되었습니다.\n발주 번호: ${result.orderId}`
+                `발주 등록이 완료되었습니다.`
             );
 
             // 모달 닫기

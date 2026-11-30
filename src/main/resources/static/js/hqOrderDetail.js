@@ -174,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     throw new Error(errorMessage || '발주 처리 실패');
                 }
 
-                const result = await response.text();
+                const result = await response.json();
 
                 console.log('[본사] 처리 결과 저장 완료');
                 console.log('서버 응답:', result);
@@ -184,7 +184,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     JSON.stringify({items: updateItems}, null, 2)
                 );
 
-                alert(result);
+                alert(`발주 ${result.orderStatus} 처리가 완료되었습니다.`);
 
                 // 상세 모달 닫기
                 const modalInstance =
