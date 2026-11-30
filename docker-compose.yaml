@@ -1,0 +1,64 @@
+
+services:
+  # MariaDB 데이터베이스
+  mariadb:
+    image: mariadb:10.6
+    container_name: food-mariadb
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: mydb
+      MARIADB_USER: mydbid
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+    networks:
+      - food-network
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Spring Boot 애플리케이션
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: food-app
+    restart: unless-stopped
+
+    ports:
+      - "8881:8881"
+
+    environment:
+      SERVER_PORT: 8881
+      DB_HOST: mariadb
+      DB_PORT: 3306
+      DB_NAME: mydb
+      DB_USERNAME: mydbid
+      DB_PASSWORD: ${DB_PASSWORD}
+      FILE_UPLOAD_DIR: /app/uploads
+
+    volumes:
+      - upload_data:/app/uploads
+
+    depends_on:
+      mariadb:
+        condition: service_healthy
+
+    networks:
+      - food-network
+
+volumes:
+  mariadb_data:
+  upload_data:
+
+networks:
+  food-network:
+    driver: bridge
