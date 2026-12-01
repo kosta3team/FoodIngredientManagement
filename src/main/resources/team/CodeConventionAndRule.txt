@@ -40,6 +40,8 @@ FoodIngredientManagement
 │   │   │       │   ├── entity
 │   │   │       │   └── vo
 │   │   │       │
+│   │   │       ├── security
+│   │   │       │
 │   │   │       └── service
 │   │   │
 │   │   └── resources

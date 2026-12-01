@@ -21,7 +21,6 @@ const nextPageBtn = document.querySelector("#nextPageBtn");
 const pageButtons = document.querySelectorAll(".page-number-btn");
 
 
-
 // ==================================================
 // 데이터 포맷 및 CSS 처리
 // ==================================================
@@ -584,3 +583,85 @@ const updateDisposalCard = function () {
             console.error("폐기 카드 갱신 실패:", error);
         });
 };
+
+const getSearchFilterData = function (page) {
+    // 유효하지 않은 페이지 번호 방어
+    if (!Number.isInteger(page) || page < 1) {
+        return;
+    }
+
+    return queryMap = {
+        storeName: storeName.value.trim(),
+        ingredientName: ingredientName.value.trim(),
+        disposalStatus: disposalStatus.value,
+        startDate: startDate.value,
+        endDate: endDate.value,
+        disposalType: disposalType.value,
+        processingMethod: processingMethod.value,
+        sortType: sortType.value,
+        page: page,
+        size: pageSize.value
+    };
+}
+
+const getDisposalList = function (page) {
+    return fetch(hqDisposalurl + "/hq/disposalList", {
+        method: "GET",
+    })
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error(
+                    "서버 요청 실패: " + response.status
+                );
+            }
+            return response.json();
+        })
+        .then((data) => {
+            // 폐기 목록 갱신
+            renderDisposalRows(data);
+            // 하단 조회 범위 갱신
+            updateListFooter(data);
+            // 기존 페이지 버튼의 속성 갱신
+            updatePagination(data.pageNum, data.pages);
+        })
+        .catch((error) => {
+            console.error("조회 실패:", error);
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="10"
+                        class="text-center text-danger py-4">
+                        목록을 불러오는 중 오류가 발생했습니다.
+                    </td>
+                </tr>
+            `;
+        });
+};
+
+const getDisposalTypeList = function () {
+    return fetch( hqDisposalurl + "/disposalTypeList", {
+    }).then((response) => {
+        if (!response.ok) {
+            throw new Error(
+                "서버 요청 실패: " + response.status
+            );
+        }
+        return response.json();
+    }).then((data) => {
+
+        const disposalType = document.querySelector("#disposalType");
+        disposalType.innerHTML = '<option value="">전체</option>';
+
+        data.forEach(type => {
+            const option = document.createElement("option");
+            option.value = type;
+            option.text = type;
+            disposalType.appendChild(option);
+        });
+    })
+}
+
+window.addEventListener("load", () => {
+    getDisposalList();
+    updateDisposalCard();
+    getDisposalTypeList();
+})
