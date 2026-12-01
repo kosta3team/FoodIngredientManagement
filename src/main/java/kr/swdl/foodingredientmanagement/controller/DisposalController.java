@@ -21,16 +21,7 @@ public class DisposalController {
     private final DisposalCategoryService disposalCategoryService;
 
     @GetMapping("/hq/disposalList")
-    public String disposalList(Model model,
-                               @AuthUser UserDTO userDTO,
-                               @ModelAttribute HqDisposalSerachFilterDTO filter,
-                               @RequestParam(defaultValue = "1") int page,
-                               @RequestParam(defaultValue = "5") int size) {
-        // TODO : 페이지가 처음 열리는 경우에는 본인 아이디로만 접근하면 된다. 다른 필터가 필요없다. 메서드 오버로딩할것.
-        model.addAttribute("disposalTypeList", disposalCategoryService.getDisposalTypes());
-        model.addAttribute("list", disposalService.getHqDisposals(filter, userDTO.getUserId(), page, size));
-        model.addAttribute("disposalSummary", disposalService.getHqDisposalSummary(userDTO.getUserId()));
-
+    public String disposalList() {
         return "disposal/hqDisposalList";
     }
 
@@ -40,7 +31,6 @@ public class DisposalController {
                                     @ModelAttribute StoreDisposalSerachFilterDTO filter,
                                     @RequestParam(defaultValue = "1") int page,
                                     @RequestParam(defaultValue = "5") int size) {
-        // TODO : 페이지가 처음 열리는 경우에는 본인 아이디로만 접근하면 된다. 다른 필터가 필요없다. 메서드 오버로딩할것.
         model.addAttribute("needToUpdateAppInfoCount", disposalService.getCountNeedToUpdateAppInfoByStoreId(userDTO.getStoreId()));
         model.addAttribute("list", disposalService.getStoreDisposals(filter, userDTO.getStoreId(), page, size));
         return "disposal/storeDisposalList";
