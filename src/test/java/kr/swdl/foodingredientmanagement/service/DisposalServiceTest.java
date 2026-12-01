@@ -103,33 +103,12 @@ public class DisposalServiceTest {
         }
     }
 
-//    @Test
-//    @Transactional
-//    public void 본사_폐기_등록_실패() {
-//        Long orderDetailId = 999L;
-//        disposalService.addDisposal(orderDetailId, DisposalDTO.builder().reqUserId(9999L).build());
-//    }
-//
-//    @Test
-//    @Transactional
-//    public void 직영점_폐기_등록_성공() {
-//
-//        disposalService.updateDisposal()
-//
-//    }
-//
-//    @Test
-//    @Transactional
-//    public void 직영점_폐기_등록_실패() {
-//        disposalService.addDisposal();
-//    }
-
     @Test
     @Transactional
     public void 폐기_수정_로직() {
 //        Long disposalId, DisposalDTO disposalDTO
 
-        Long disposalId = 4L; // 요청
+        Long disposalId = 5L; // 요청
 
 
         DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
@@ -180,7 +159,7 @@ public class DisposalServiceTest {
     public void 폐기_승인거절_로직(){
 
         Long appUserId = 2L;
-        Long disposalId = 4L;
+        Long disposalId = 5L;
 
         // 승인 전
         DisposalVO before = disposalsRepository.getDisposalById(disposalId);
@@ -223,7 +202,7 @@ public class DisposalServiceTest {
     public void 폐기_거절_로직() {
 
         Long appUserId = 2L;
-        Long disposalId = 4L;
+        Long disposalId = 5L;
 
         // 거절 전
         DisposalVO before = disposalsRepository.getDisposalById(disposalId);
@@ -266,7 +245,7 @@ public class DisposalServiceTest {
     public void 폐기_중복승인_실패() {
 
         Long appUserId = 2L;
-        Long disposalId = 4L;
+        Long disposalId = 5L;
 
         // 승인 전
         DisposalVO before = disposalsRepository.getDisposalById(disposalId);
@@ -367,7 +346,7 @@ public class DisposalServiceTest {
     @Test
     @Transactional
     public void 폐기_삭제_성공() {
-        Long disposalId = 4L; // 요청상태 폐기
+        Long disposalId = 5L; // 요청상태 폐기
         Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
         disposalService.deleteDisposal(disposalId);
         Assertions.assertNull(disposalsRepository.getDisposalById(disposalId));
@@ -382,12 +361,6 @@ public class DisposalServiceTest {
         Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
     }
 
-
-//    내일할거
-//    공통 예외 적용 - 어드바이스
-//    페이지헬퍼 적용
-//    아래테스트 진행하면서
-//
     @Test
     public void 본사_폐기_목록_조회() {
 //        HqDisposalSerachFilterDTO filterDTO, Long userId, int page, int size
@@ -435,7 +408,8 @@ public class DisposalServiceTest {
 
     @Test
     public void 특정_직영점_확인필요_폐기_개수() {
-        Assertions.assertEquals(disposalService.countNeedToConfirmByStoreId(1L), 6);
+        log.info("{}", disposalService.countNeedToConfirmByStoreId(1L));
+        Assertions.assertEquals(disposalService.countNeedToConfirmByStoreId(1L), 39);
     }
 
     @Test

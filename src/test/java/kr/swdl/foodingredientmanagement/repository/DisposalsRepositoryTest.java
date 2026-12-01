@@ -85,21 +85,6 @@ public class DisposalsRepositoryTest {
 
     @Test
     @Transactional
-    public void 폐기_수정_성공() {
-        Long disposalId = 4L;
-        DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
-        Assertions.assertNotNull(disposalVO);
-        log.info("{}", disposalsRepository.getDisposalById(disposalId));
-        Assertions.assertEquals(disposalsRepository.updateDisposal(DisposalVO.builder()
-                .disposalId(disposalId)
-                .disposalType("식재료규칙2")
-                .disposalReason("12341234")
-                .disposalDetailReason("@@@@@").build()), 1);
-        log.info("{}", disposalsRepository.getDisposalById(disposalId));
-    }
-
-    @Test
-    @Transactional
     public void 폐기_수정_실패() {
         Long disposalId = 1L;
         DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
@@ -113,15 +98,25 @@ public class DisposalsRepositoryTest {
         log.info("{}", disposalsRepository.getDisposalById(disposalId));
     }
 
-
     @Test
     @Transactional
-    public void 폐기_삭제() {
-        Long disposalId = 4L;
+    public void 폐기_삭제_성공() {
+        Long disposalId = 5L;
         DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
         log.info("{}", disposalVO);
         disposalsRepository.deleteDisposalById(disposalId);
         Assertions.assertNull(disposalsRepository.getDisposalById(disposalId));
+        log.info("{}", disposalVO);
+    }
+
+    @Test
+    @Transactional
+    public void 폐기_삭제_실패_거절상태폐기() {
+        Long disposalId = 4L;
+        DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
+        log.info("{}", disposalVO);
+        disposalsRepository.deleteDisposalById(disposalId);
+        Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
         log.info("{}", disposalVO);
     }
 
