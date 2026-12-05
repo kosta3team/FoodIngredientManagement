@@ -26,13 +26,7 @@ public class DisposalController {
     }
 
     @GetMapping("/store/disposalList")
-    public String storeDisposalList(Model model,
-                                    @AuthUser UserDTO userDTO,
-                                    @ModelAttribute StoreDisposalSerachFilterDTO filter,
-                                    @RequestParam(defaultValue = "1") int page,
-                                    @RequestParam(defaultValue = "5") int size) {
-        model.addAttribute("needToUpdateAppInfoCount", disposalService.getCountNeedToUpdateAppInfoByStoreId(userDTO.getStoreId()));
-        model.addAttribute("list", disposalService.getStoreDisposals(filter, userDTO.getStoreId(), page, size));
-        return "disposal/storeDisposalList";
+    public String storeDisposalList() {
+       return "disposal/storeDisposalList";
     }
 }
