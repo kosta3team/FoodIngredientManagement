@@ -10,6 +10,7 @@ import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -139,6 +140,106 @@ public class DisposalStaticsService {
         return storeRepository.findAll().stream()
                 .map(Stores::getStoreName)
                 .toList();
+    }
+
+    // ==================== 메인 페이지 대시보드 ====================
+
+    // 메인 페이지 상단 카드, 그래프, 전체 직영점 통계를 가공하여 반환
+    public MainDashboardDTO getMainDashboard(LocalDate today) {
+
+        // 전체 직영점의 전체 발주 대비 통폐기율
+        double orderDisposalRate = getOrderDisposalRateUntilNow(null, null);
+
+        // 직영점별 발주 대비 통폐기율
+        List<StoreOrderDisposalRateDTO> storeOrderDisposalRates =
+                getOrderDisposalRatesByStore(null, null);
+
+        // 금일 직영점별 폐기 비용 순위
+        List<DisposalCostRankingStoreInfoDTO> storeDisposalCostRanking =
+                getStoreDisposalCostRanking(today);
+
+        // 최근 7일간 일자별 폐기 비용 및 수량
+        List<DailyDisposalTotalDTO> dailyDisposalTotals =
+                getDailyDisposalTotalsForPeriod(today, 7);
+
+        return MainDashboardDTO.builder()
+                .summary(createMainDashboardSummary(
+                        today, orderDisposalRate, storeOrderDisposalRates,
+                        storeDisposalCostRanking, dailyDisposalTotals))
+                .selectedStoreId(getDefaultStoreId(storeDisposalCostRanking))
+                .storeList(storeDisposalCostRanking)
+                .dailyTrend(createDailyDisposalTrend(today, dailyDisposalTotals))
+                .storeDisposalCostRanking(storeDisposalCostRanking)
+                .storeOrderDisposalRates(storeOrderDisposalRates)
+                .disposalCostsByIngredient(getDisposalCostsByIngredient(null, null))
+                .disposalTypeRates(getDisposalTypeRates())
+                .ingredientDisposalQuantityRates(getIngredientDisposalQuantityRates())
+                .dailyDisposalTotals(dailyDisposalTotals)
+                .build();
+    }
+
+    // 상단 카드 데이터
+    private MainDashboardSummaryDTO createMainDashboardSummary(
+            LocalDate today,
+            double orderDisposalRate,
+            List<StoreOrderDisposalRateDTO> storeOrderDisposalRates,
+            List<DisposalCostRankingStoreInfoDTO> storeDisposalCostRanking,
+            List<DailyDisposalTotalDTO> dailyDisposalTotals) {
+
+        return MainDashboardSummaryDTO.builder()
+                .today(today)
+                .totalDisposalPriceForWeek(dailyDisposalTotals.stream()
+                        .mapToLong(DailyDisposalTotalDTO::getTotalDisposalPrice)
+                        .sum())
+                .totalDisposalCountForWeek(dailyDisposalTotals.stream()
+                        .mapToLong(DailyDisposalTotalDTO::getDisposalCount)
+                        .sum())
+                .totalDisposalPriceForToday(storeDisposalCostRanking.stream()
+                        .mapToLong(DisposalCostRankingStoreInfoDTO::getTotalDisposalPrice)
+                        .sum())
+                .orderDisposalRate(orderDisposalRate)
+                .totalOrderCount(storeOrderDisposalRates.stream()
+                        .mapToLong(StoreOrderDisposalRateDTO::getTotalOrderCount)
+                        .sum())
+                .totalDisposalCount(storeOrderDisposalRates.stream()
+                        .mapToLong(StoreOrderDisposalRateDTO::getTotalDisposalCount)
+                        .sum())
+                .build();
+    }
+
+    // 기본 직영점 지정 (storeId 가 가장 작은 직영점)
+    private Long getDefaultStoreId(
+            List<DisposalCostRankingStoreInfoDTO> storeDisposalCostRanking) {
+
+        return storeDisposalCostRanking.stream()
+                .map(DisposalCostRankingStoreInfoDTO::getStoreId)
+                .min(Long::compareTo)
+                .orElse(null);
+    }
+
+    // 최근 7일 그래프 데이터 (데이터가 없는 날은 0)
+    private List<DailyDisposalTrendDTO> createDailyDisposalTrend(
+            LocalDate today,
+            List<DailyDisposalTotalDTO> dailyDisposalTotals) {
+
+        List<DailyDisposalTrendDTO> dailyTrend = new ArrayList<>();
+
+        for (int i = 6; i >= 0; i--) {
+            LocalDate date = today.minusDays(i);
+
+            DailyDisposalTotalDTO daily = dailyDisposalTotals.stream()
+                    .filter(dto -> date.equals(dto.getDisposalDate().toLocalDate()))
+                    .findFirst()
+                    .orElse(null);
+
+            dailyTrend.add(DailyDisposalTrendDTO.builder()
+                    .date(date)
+                    .price(daily == null ? 0L : daily.getTotalDisposalPrice())
+                    .quantity(daily == null ? 0L : daily.getTotalDisposalQuantity())
+                    .build());
+        }
+
+        return dailyTrend;
     }
 
     // ==================== VO -> DTO 변환 ====================

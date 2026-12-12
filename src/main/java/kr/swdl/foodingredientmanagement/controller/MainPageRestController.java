@@ -1,13 +1,13 @@
 package kr.swdl.foodingredientmanagement.controller;
 
-import kr.swdl.foodingredientmanagement.dto.DisposalCostByIngredientDTO;
-import kr.swdl.foodingredientmanagement.dto.IngredientDisposalRateToOrderByStoreDTO;
-import kr.swdl.foodingredientmanagement.dto.StoreDisposalTypeRateDTO;
-import kr.swdl.foodingredientmanagement.dto.StoreIngredientDisposalQuantityRateDTO;
+import kr.swdl.foodingredientmanagement.controller.response.MainDashboardResponseDTO;
+import kr.swdl.foodingredientmanagement.dto.*;
 import kr.swdl.foodingredientmanagement.service.DisposalStaticsService;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -16,6 +16,25 @@ import java.util.List;
 public class MainPageRestController {
 
     private final DisposalStaticsService disposalStaticsService;
+
+
+    // 메인 페이지 대시보드 (상단 카드, 그래프, 전체 직영점 통계)
+    @GetMapping("/main/dashboard")
+    public ResponseEntity<?> getMainDashboard() {
+        MainDashboardDTO dto = disposalStaticsService.getMainDashboard(LocalDate.now());
+        return ResponseEntity.ok(MainDashboardResponseDTO.builder()
+                .summary(dto.getSummary())
+                .selectedStoreId(dto.getSelectedStoreId())
+                .storeList(dto.getStoreList())
+                .dailyTrend(dto.getDailyTrend())
+                .storeDisposalCostRanking(dto.getStoreDisposalCostRanking())
+                .storeOrderDisposalRates(dto.getStoreOrderDisposalRates())
+                .disposalCostsByIngredient(dto.getDisposalCostsByIngredient())
+                .disposalTypeRates(dto.getDisposalTypeRates())
+                .ingredientDisposalQuantityRates(dto.getIngredientDisposalQuantityRates())
+                .dailyDisposalTotals(dto.getDailyDisposalTotals())
+                .build());
+    }
 
 
     // 특정 직영점 식재료별 폐기 비용
