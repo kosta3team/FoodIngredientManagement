@@ -9,7 +9,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 
 @Data
@@ -23,9 +23,9 @@ public class Orders {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long orderId;
 
-    private Timestamp orderAt;
+    private LocalDateTime orderAt;
 
-    private Timestamp appAt;
+    private LocalDateTime appAt;
 
     private int totalPrice;
 

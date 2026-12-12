@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -14,8 +14,8 @@ import java.sql.Timestamp;
 public class OrderRequestDTO {
 
     private Long orderId;
-    private Timestamp orderAt;
-    private Timestamp appAt;
+    private LocalDateTime orderAt;
+    private LocalDateTime appAt;
     private Integer totalPrice;
     private Long userId;
     private Long storeId;
@@ -23,7 +23,7 @@ public class OrderRequestDTO {
     private String storeName;
     private String firstIngredientName;
     private Long ingredientCount;
-    private Timestamp storeAt;
+    private LocalDateTime storeAt;
     private String orderStatus;
 
     // 검색 조건

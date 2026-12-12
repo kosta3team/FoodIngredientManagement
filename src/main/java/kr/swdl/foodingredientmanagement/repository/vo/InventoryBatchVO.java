@@ -4,7 +4,7 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 import lombok.ToString;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 /**
  * Please explain the class!!
@@ -18,10 +18,10 @@ import java.sql.Timestamp;
 @ToString
 public class InventoryBatchVO {
     private Long orderDetailId;          // 입고 건 번호
-    private Timestamp manufactureAt;     // 제조일자
-    private Timestamp expirationDate;    // 유통기한
-    private Timestamp storeAt;           // 입고일시
-    private Timestamp consumptionAt;     // 소비기한
+    private LocalDateTime manufactureAt;     // 제조일자
+    private LocalDateTime expirationDate;    // 유통기한
+    private LocalDateTime storeAt;           // 입고일시
+    private LocalDateTime consumptionAt;     // 소비기한
     private int orderQuantity;           // 입고수량
     private int currentQuantity;         // 남은 수량
     private String orderUnit;            // 단위

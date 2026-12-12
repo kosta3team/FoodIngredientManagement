@@ -2,7 +2,6 @@ package kr.swdl.foodingredientmanagement.dto;
 
 import lombok.Data;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 
 /**
@@ -29,7 +28,7 @@ public class IngredientDetailDTO {
     private int consumptionPeriod;        // 소비기한
     private Integer summerConsumptionPeriod;  // 하절기 소비기한
     private String usableFlag;                // 사용 여부
-    private Timestamp registAt;           // 등록일시
+    private LocalDateTime registAt;           // 등록일시
 
 
 

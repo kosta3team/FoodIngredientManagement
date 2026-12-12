@@ -12,7 +12,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
@@ -203,7 +202,7 @@ public class OrderRestController {
 
         // 로그인 사용자 기준 발주 정보 생성
         OrderRequestDTO order = OrderRequestDTO.builder()
-                .orderAt(Timestamp.valueOf(LocalDateTime.now()))
+                .orderAt(LocalDateTime.now())
                 .appAt(null)
                 .totalPrice(0)
                 .userId(userDetails.getUserId())

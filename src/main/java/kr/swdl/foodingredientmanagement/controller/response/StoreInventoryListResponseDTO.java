@@ -3,7 +3,7 @@ package kr.swdl.foodingredientmanagement.controller.response;
 import lombok.Builder;
 import lombok.Data;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 /**
  * Please explain the class!!

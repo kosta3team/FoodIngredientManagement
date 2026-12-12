@@ -10,7 +10,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 @AllArgsConstructor
@@ -23,7 +23,7 @@ public class InventoryUsages {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long inventoryUsageId;
     private int usageQuantity;
-    private Timestamp managementStartAt;
-    private Timestamp consumptionAt;
+    private LocalDateTime managementStartAt;
+    private LocalDateTime consumptionAt;
     private Long orderDetailId;
 }

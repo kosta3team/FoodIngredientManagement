@@ -2,10 +2,10 @@ package kr.swdl.foodingredientmanagement.dto;
 
 import lombok.Builder;
 import lombok.Data;
-import org.springframework.core.io.Resource;
-import org.springframework.web.multipart.MultipartFile;
 
-import java.sql.Timestamp;
+
+import java.time.LocalDateTime;
+
 
 @Data
 @Builder
@@ -25,13 +25,13 @@ public class DisposalDetailDTO {
     private String orderUnit;
 
     // 폐기 요청 정보
-    private Timestamp disposalReqAt;
+    private LocalDateTime disposalReqAt;
     private Long reqUserId;
     private String reqUserName;
     private String reqUserRole;
 
     // 폐기 승인 정보
-    private Timestamp disposalAppAt;
+    private LocalDateTime disposalAppAt;
     private Long appUserId;
     private String appUserName;
     private String appUserRole;
@@ -48,7 +48,7 @@ public class DisposalDetailDTO {
 
     // 폐기 확인 정보
     private Long disposalAppInfoId;
-    private Timestamp checkAt;
+    private LocalDateTime checkAt;
     private Long checkUserId;
     private String checkUserName;
     private String checkUserRole;

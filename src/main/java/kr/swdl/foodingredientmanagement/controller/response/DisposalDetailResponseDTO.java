@@ -2,9 +2,8 @@ package kr.swdl.foodingredientmanagement.controller.response;
 
 import lombok.Builder;
 import lombok.Data;
-import org.springframework.core.io.Resource;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -24,13 +23,13 @@ public class DisposalDetailResponseDTO {
     private String orderUnit;
 
     // 폐기 요청 정보
-    private Timestamp disposalReqAt;
+    private LocalDateTime disposalReqAt;
     private Long reqUserId;
     private String reqUserName;
     private String reqUserRole;
 
     // 폐기 승인 정보
-    private Timestamp disposalAppAt;
+    private LocalDateTime disposalAppAt;
     private Long appUserId;
     private String appUserName;
     private String appUserRole;
@@ -47,7 +46,7 @@ public class DisposalDetailResponseDTO {
 
     // 폐기 확인 정보
     private Long disposalAppInfoId;
-    private Timestamp checkAt;
+    private LocalDateTime checkAt;
     private Long checkUserId;
     private String checkUserName;
     private String checkUserRole;

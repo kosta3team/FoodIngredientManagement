@@ -13,7 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @SpringBootTest
@@ -36,7 +36,7 @@ public class DisposalsRepositoryTest {
         int beforeSize = disposalsRepository.getDisposals().size();
         DisposalVO disposalVO = DisposalVO.builder()
                 .disposalUnit("통폐기")
-                .disposalReqAt(new Timestamp(System.currentTimeMillis()))
+                .disposalReqAt(LocalDateTime.now())
                 .reqUserId(Long.valueOf(1))
                 .disposalStatus("승인")
                 .processingMethod("정기폐기")
@@ -67,7 +67,7 @@ public class DisposalsRepositoryTest {
         int beforeSize = disposalsRepository.getDisposals().size();
         DisposalVO disposalVO = DisposalVO.builder()
                 .disposalUnit("통폐기")
-                .disposalReqAt(new Timestamp(System.currentTimeMillis()))
+                .disposalReqAt(LocalDateTime.now())
                 .reqUserId(Long.valueOf(1))
                 .disposalStatus("요청")
                 .processingMethod("정기폐기")

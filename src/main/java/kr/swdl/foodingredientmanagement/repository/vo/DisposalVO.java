@@ -3,15 +3,15 @@ package kr.swdl.foodingredientmanagement.repository.vo;
 import lombok.Builder;
 import lombok.Data;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 @Builder
 public class DisposalVO {
     private Long disposalId;
     private String disposalUnit;
-    private Timestamp disposalReqAt;
-    private Timestamp disposalAppAt;
+    private LocalDateTime disposalReqAt;
+    private LocalDateTime disposalAppAt;
     private Long reqUserId;
     private String disposalStatus;
     private String processingMethod;

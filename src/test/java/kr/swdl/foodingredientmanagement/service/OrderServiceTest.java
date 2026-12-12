@@ -13,7 +13,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -39,7 +38,7 @@ public class OrderServiceTest {
     void 발주_등록_테스트() {
 
         OrderRequestDTO order = OrderRequestDTO.builder()
-                .orderAt(Timestamp.valueOf(LocalDateTime.now()))
+                .orderAt(LocalDateTime.now())
                 .appAt(null)
                 .totalPrice(0)
                 .userId(null)
@@ -84,7 +83,7 @@ public class OrderServiceTest {
 
         // given
         OrderRequestDTO order = OrderRequestDTO.builder()
-                .orderAt(Timestamp.valueOf(LocalDateTime.now()))
+                .orderAt(LocalDateTime.now())
                 .totalPrice(0)
                 .storeId(1L)
                 .build();
@@ -334,8 +333,8 @@ public class OrderServiceTest {
         OrderDetailDateUpdateDTO dto = new OrderDetailDateUpdateDTO();
 
         dto.setOrderDetailId(35L);
-        dto.setManufactureAt(Timestamp.valueOf("2026-11-17 00:00:00"));
-        dto.setStoreAt(Timestamp.valueOf("2026-11-19 00:00:00"));
+        dto.setManufactureAt(LocalDateTime.of(2026,11,17,00,00,00));
+        dto.setStoreAt(LocalDateTime.of(2026,11,19,00,00,00));
 
         // Service 호출 (DTO → VO 변환은 Service에서 수행)
         int result = orderService.updateOrderDate(dto, 1L);

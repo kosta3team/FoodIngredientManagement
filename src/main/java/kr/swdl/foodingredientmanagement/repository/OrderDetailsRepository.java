@@ -5,7 +5,6 @@ import kr.swdl.foodingredientmanagement.repository.vo.*;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
-import java.sql.Timestamp;
 import java.util.List;
 import java.util.Map;
 

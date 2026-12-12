@@ -18,6 +18,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @SpringBootTest
@@ -92,9 +93,9 @@ public class InventoryServiceTest {
 
         Assertions.assertFalse(list.isEmpty());
         for (InventoryListVO info : list) {
-            LocalDate storeDate = info.getStoreAt().toLocalDateTime().toLocalDate();
-            Assertions.assertFalse(storeDate.isBefore(start));
-            Assertions.assertFalse(storeDate.isAfter(end));
+            LocalDateTime storeDate = info.getStoreAt();
+            Assertions.assertFalse(storeDate.isBefore(start.atStartOfDay()));
+            Assertions.assertFalse(storeDate.isAfter(end.atStartOfDay()));
             log.info("{}", info);
         }
     }
@@ -116,9 +117,9 @@ public class InventoryServiceTest {
 
         Assertions.assertFalse(list.isEmpty());
         for (InventoryListVO info : list) {
-            LocalDate consumptionDate = info.getConsumptionAt().toLocalDateTime().toLocalDate();
-            Assertions.assertFalse(consumptionDate.isBefore(start));
-            Assertions.assertFalse(consumptionDate.isAfter(end));
+            LocalDateTime consumptionDate = info.getConsumptionAt();
+            Assertions.assertFalse(consumptionDate.isBefore(start.atStartOfDay()));
+            Assertions.assertFalse(consumptionDate.isAfter(end.atStartOfDay()));
             log.info("{}", info);
         }
     }

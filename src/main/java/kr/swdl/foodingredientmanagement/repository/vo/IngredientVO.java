@@ -3,7 +3,7 @@ package kr.swdl.foodingredientmanagement.repository.vo;
 import lombok.Builder;
 import lombok.Data;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -23,5 +23,5 @@ public class IngredientVO {
     private int consumptionPeriod;        // 소비기한
     private Integer summerConsumptionPeriod;  // 하절기 소비기한
     private String usableFlag;                // 사용 여부
-    private Timestamp registAt;           // 등록일시
+    private LocalDateTime registAt;           // 등록일시
 }

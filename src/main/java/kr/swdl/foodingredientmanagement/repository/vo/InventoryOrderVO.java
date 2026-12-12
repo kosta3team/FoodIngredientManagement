@@ -2,7 +2,7 @@ package kr.swdl.foodingredientmanagement.repository.vo;
 
 import lombok.*;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -12,9 +12,9 @@ import java.sql.Timestamp;
 public class InventoryOrderVO {
 
     // 입고 정보
-    private Timestamp manufactureAt;
-    private Timestamp expirationDate;
-    private Timestamp storeAt;
+    private LocalDateTime manufactureAt;
+    private LocalDateTime expirationDate;
+    private LocalDateTime storeAt;
     private int orderQuantity;
     private String orderUnit;
 

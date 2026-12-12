@@ -9,7 +9,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
+
 
 @Data
 @AllArgsConstructor
@@ -22,8 +23,8 @@ public class Disposals {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long disposalId;
     private String disposalUnit;
-    private Timestamp disposalReqAt;
-    private Timestamp disposalAppAt;
+    private LocalDateTime disposalReqAt;
+    private LocalDateTime disposalAppAt;
     private Long reqUserId;
     private String disposalStatus;
     private String processingMethod;

@@ -2,11 +2,11 @@ package kr.swdl.foodingredientmanagement.controller.request;
 
 import lombok.Data;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 public class OrderDetailDateUpdateDTO {
     private Long orderDetailId;
-    private Timestamp manufactureAt;
-    private Timestamp storeAt;
+    private LocalDateTime manufactureAt;
+    private LocalDateTime storeAt;
 }

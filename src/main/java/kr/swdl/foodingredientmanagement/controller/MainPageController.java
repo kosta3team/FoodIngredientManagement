@@ -113,10 +113,10 @@ public class MainPageController {
 
             LocalDate date = today.minusDays(i);
 
-            // [수정] Timestamp를 LocalDate로 변환하여 비교
+            // [수정] LocalDateTime을 LocalDate로 변환하여 비교
             DailyDisposalTotalDTO daily = dailyDisposalTotals.stream()
                     .filter(dto -> date.equals(
-                            dto.getDisposalDate().toLocalDateTime().toLocalDate()
+                            dto.getDisposalDate().toLocalDate()
                     ))
                     .findFirst()
                     .orElse(null);

@@ -18,7 +18,6 @@ import kr.swdl.foodingredientmanagement.repository.InventoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.sql.Timestamp;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
@@ -107,22 +106,14 @@ public class InventoryService {
                 .storageType(dto.getStorageType())
                 .currentQuantity(dto.getCurrentQuantity())
                 .orderUnit(dto.getOrderUnit())
-                .storeAt(toLocalDateTime(dto.getStoreAt()))
-                .consumptionAt(toLocalDateTime(dto.getConsumptionAt()))
+                .storeAt(dto.getStoreAt())
+                .consumptionAt(dto.getConsumptionAt())
                 .userName(dto.getUserName())
                 .storeId(dto.getStoreId())
                 .ingredientId(dto.getIngredientId())
                 .orderDetailId(dto.getOrderDetailId())
                 .build();
     }
-
-    private LocalDateTime toLocalDateTime(Timestamp ts) {
-        return ts == null ? null : ts.toLocalDateTime();
-    }
-
-
-
-
 
     // 본사 재고 상세 (화면)
     public HQInventoryDetailResponseDTO getHqInventoryDetail(Long storeId, Long ingredientId, Long orderDetailId) {
@@ -133,8 +124,8 @@ public class InventoryService {
         List<HQInventoryUsageResponseDTO> usageList =
                 getInventoryUsageList(storeId, ingredientId).stream()
                         .map(u -> HQInventoryUsageResponseDTO.builder()
-                                .consumptionAt(toLocalDateTime(u.getConsumptionAt()))
-                                .managementStartAt(toLocalDateTime(u.getManagementStartAt()))
+                                .consumptionAt(u.getConsumptionAt())
+                                .managementStartAt(u.getManagementStartAt())
                                 .usageQuantity(u.getUsageQuantity())
                                 .orderUnit(u.getOrderUnit())
                                 .build())
@@ -155,9 +146,9 @@ public class InventoryService {
                 .summerConsumptionPeriod(detail.getSummerConsumptionPeriod())
                 .userName(detail.getUserName())
                 // 입고 정보 (입고 건이 없으면 비워 둠)
-                .manufactureAt(latest == null ? null : toLocalDateTime(latest.getManufactureAt()))
-                .expirationDate(latest == null ? null : toLocalDateTime(latest.getExpirationDate()))
-                .storeAt(latest == null ? null : toLocalDateTime(latest.getStoreAt()))
+                .manufactureAt(latest == null ? null : latest.getManufactureAt())
+                .expirationDate(latest == null ? null : latest.getExpirationDate())
+                .storeAt(latest == null ? null : latest.getStoreAt())
                 .orderQuantity(latest == null ? 0 : latest.getOrderQuantity())
                 // 사용 이력
                 .usageList(usageList)
@@ -194,11 +185,11 @@ public class InventoryService {
         List<StoreInventoryUsageResponseDTO> usageList =
                 getInventoryUsageList(storeId, ingredientId).stream()
                         .map(u -> StoreInventoryUsageResponseDTO.builder()
-                                .consumptionAt(toLocalDateTime(u.getConsumptionAt()))
-                                .managementStartAt(toLocalDateTime(u.getManagementStartAt()))
-                                .expirationAt(toLocalDateTime(u.getExpirationAt()))
-                                .manufactureAt(toLocalDateTime(u.getManufactureAt()))
-                                .storeAt(toLocalDateTime(u.getStoreAt()))
+                                .consumptionAt(u.getConsumptionAt())
+                                .managementStartAt(u.getManagementStartAt())
+                                .expirationAt(u.getExpirationAt())
+                                .manufactureAt(u.getManufactureAt())
+                                .storeAt(u.getStoreAt())
                                 .orderQuantity(u.getOrderQuantity())
                                 .usageQuantity(u.getUsageQuantity())
                                 .orderUnit(u.getOrderUnit())
@@ -284,10 +275,10 @@ public class InventoryService {
         return inventoryRepository.getInventoryBatchList(storeId, ingredientId).stream()
                 .map(vo -> InventoryBatchResponseDTO.builder()
                         .orderDetailId(vo.getOrderDetailId())
-                        .manufactureAt(toLocalDateTime(vo.getManufactureAt()))
-                        .expirationDate(toLocalDateTime(vo.getExpirationDate()))
-                        .storeAt(toLocalDateTime(vo.getStoreAt()))
-                        .consumptionAt(toLocalDateTime(vo.getConsumptionAt()))
+                        .manufactureAt(vo.getManufactureAt())
+                        .expirationDate(vo.getExpirationDate())
+                        .storeAt(vo.getStoreAt())
+                        .consumptionAt(vo.getConsumptionAt())
                         .orderQuantity(vo.getOrderQuantity())
                         .currentQuantity(vo.getCurrentQuantity())
                         .orderUnit(vo.getOrderUnit())

@@ -2,7 +2,7 @@ package kr.swdl.foodingredientmanagement.repository.vo;
 
 import lombok.*;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -11,10 +11,10 @@ import java.sql.Timestamp;
 @AllArgsConstructor
 public class OrderProgressVO {
     private Long orderId;
-    private Timestamp orderAt;
+    private LocalDateTime orderAt;
     private Integer totalPrice;
     private String orderStatus;
-    private Timestamp appAt;
-    private Timestamp storeAt;
+    private LocalDateTime appAt;
+    private LocalDateTime storeAt;
 }
 

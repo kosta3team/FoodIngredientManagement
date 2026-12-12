@@ -3,7 +3,8 @@ package kr.swdl.foodingredientmanagement.repository.vo;
 import lombok.Builder;
 import lombok.Data;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
+
 
 @Data
 @Builder
@@ -23,13 +24,13 @@ public class DisposalDetailVO {
     private String orderUnit;
 
     // 폐기 요청 정보
-    private Timestamp disposalReqAt;
+    private LocalDateTime disposalReqAt;
     private Long reqUserId;
     private String reqUserName;
     private String reqUserRole;
 
     // 폐기 승인 정보
-    private Timestamp disposalAppAt;
+    private LocalDateTime disposalAppAt;
     private Long appUserId;
     private String appUserName;
     private String appUserRole;
@@ -46,7 +47,7 @@ public class DisposalDetailVO {
 
     // 폐기 확인 정보
     private Long disposalAppInfoId;
-    private Timestamp checkAt;
+    private LocalDateTime checkAt;
     private Long checkUserId;
     private String checkUserName;
     private String checkUserRole;

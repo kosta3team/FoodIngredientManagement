@@ -7,7 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.*;
@@ -340,8 +340,8 @@ public class OrderRepositoryTest {
 
         OrderDetailDateUpdateVO vo = OrderDetailDateUpdateVO.builder()
                 .orderDetailId(1L)
-                .manufactureAt(Timestamp.valueOf("2026-11-28 10:00:00"))
-                .storeAt(Timestamp.valueOf("2026-11-29 10:00:00"))
+                .manufactureAt(LocalDateTime.of(2026,11,28,10,00,00))
+                .storeAt(LocalDateTime.of(2026,11,29,10,00,00))
                 .storeId(1L)
                 .build();
 

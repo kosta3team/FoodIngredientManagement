@@ -11,11 +11,10 @@ import kr.swdl.foodingredientmanagement.repository.entitiy.DisposalAppInfos;
 import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
 import kr.swdl.foodingredientmanagement.repository.vo.*;
 import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -48,7 +47,7 @@ public class DisposalService {
         }
         DisposalVO disposalVO = DisposalVO.builder()
                 .disposalUnit(disposalDTO.getDisposalUnit())
-                .disposalReqAt(new Timestamp(System.currentTimeMillis()))
+                .disposalReqAt(LocalDateTime.now())
                 .reqUserId(disposalDTO.getReqUserId())
                 .disposalStatus(status)
                 .processingMethod(disposalDTO.getProcessingMethod())
@@ -84,7 +83,7 @@ public class DisposalService {
         // TODO : controller에서 appUserId의 롤 체크 이후, 관리자가 아니면 접근을 막는게 추가되어야 한다.
         int updated = disposalsRepository.approveDisposal(DisposalVO.builder()
                 .disposalId(disposalId)
-                .disposalAppAt(new Timestamp(System.currentTimeMillis()))
+                .disposalAppAt(LocalDateTime.now())
                 .disposalStatus(disposalDTO.getDisposalStatus())
                 .rejectReason(disposalDTO.getRejectReason())
                 .build());
@@ -152,7 +151,7 @@ public class DisposalService {
                 new NotFoundException(ErrorDomain.DISPOSAL_APP_INFO)
         );
         disposalAppInfo.setCheckUserId(storeUserId);
-        disposalAppInfo.setCheckAt(new Timestamp(System.currentTimeMillis()));
+        disposalAppInfo.setCheckAt(LocalDateTime.now());
         disposalAppInfo.setDisposalImg(imageHandler.saveImage(disposalAppInfoDTO.getDisposalImg()));
         if (1 != disposalsRepository.updateDisposalStatusToCompleted(disposalId)) {
             throw new UpdateFailedException(ErrorDomain.DISPOSAL);

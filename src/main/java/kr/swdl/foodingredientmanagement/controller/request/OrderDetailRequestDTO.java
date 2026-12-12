@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 @Builder
@@ -22,11 +22,11 @@ public class OrderDetailRequestDTO {
 
     private Integer orderPrice;
 
-    private Timestamp manufactureAt;
+    private LocalDateTime manufactureAt;
 
-    private Timestamp storeAt;
+    private LocalDateTime storeAt;
 
-    private Timestamp appAt;
+    private LocalDateTime appAt;
 
     private String orderStatus;
 

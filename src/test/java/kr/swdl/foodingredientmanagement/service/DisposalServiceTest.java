@@ -15,7 +15,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.autoconfigure.DispatcherServletPath;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -50,7 +50,7 @@ public class DisposalServiceTest {
         DisposalDTO dto = DisposalDTO.builder()
                 .reqUserId(reqUserId)
                 .disposalUnit("통폐기")
-                .disposalReqAt(new Timestamp(System.currentTimeMillis()))
+                .disposalReqAt(LocalDateTime.now())
                 .reqUserId(2L)
                 .disposalStatus("승인")
                 .processingMethod("정기폐기")
@@ -75,7 +75,7 @@ public class DisposalServiceTest {
 
         DisposalVO disposalVO = DisposalVO.builder()
                 .disposalUnit(dto.getDisposalUnit())
-                .disposalReqAt(new Timestamp(System.currentTimeMillis()))
+                .disposalReqAt(LocalDateTime.now())
                 .reqUserId(dto.getReqUserId())
                 .disposalStatus(status)
                 .processingMethod(dto.getProcessingMethod())

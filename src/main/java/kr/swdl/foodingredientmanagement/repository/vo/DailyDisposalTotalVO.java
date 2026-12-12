@@ -2,11 +2,11 @@ package kr.swdl.foodingredientmanagement.repository.vo;
 
 import lombok.Data;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Data
 public class DailyDisposalTotalVO {
-    private Timestamp disposalDate;
+    private LocalDateTime disposalDate;
     private int disposalCount;
     private int totalDisposalQuantity;
     private int totalDisposalPrice;

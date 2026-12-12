@@ -3,13 +3,14 @@ package kr.swdl.foodingredientmanagement.dto;
 import lombok.Builder;
 import lombok.Data;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
+
 
 @Data
 @Builder
 public class HQDisposalListDTO {
     private Long disposalId;
-    private Timestamp disposalReqAt;
+    private LocalDateTime disposalReqAt;
     private String storeName;
     private String ingredientName;
     private int disposalQuantity;
@@ -17,5 +18,5 @@ public class HQDisposalListDTO {
     private String disposalType;
     private String processingMethod;
     private String disposalStatus;
-    private Timestamp checkAt;
+    private LocalDateTime checkAt;
 }

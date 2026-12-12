@@ -144,7 +144,7 @@ public class IngredientService {
                 .consumptionPeriod(d.getConsumptionPeriod())
                 .summerConsumptionPeriod(d.getSummerConsumptionPeriod())
                 .usableFlag(d.getUsableFlag())
-                .registAt(d.getRegistAt() == null ? null : d.getRegistAt().toLocalDateTime())
+                .registAt(d.getRegistAt() == null ? null : d.getRegistAt())
                 .build();
     }
 

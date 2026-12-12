@@ -6,7 +6,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
+
 
 @Data
 @Builder
@@ -19,7 +20,7 @@ public class DisposalAppInfos {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long disposalAppInfoId;
     private Long appUserId;
-    private Timestamp checkAt;
+    private LocalDateTime checkAt;
     private Long checkUserId;
     private String disposalImg;
     private Long disposalId;
