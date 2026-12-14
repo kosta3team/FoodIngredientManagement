@@ -1,9 +1,6 @@
 package kr.swdl.foodingredientmanagement.controller;
 
-import kr.swdl.foodingredientmanagement.exception.BusinessException;
-import kr.swdl.foodingredientmanagement.exception.CreateFailedException;
-import kr.swdl.foodingredientmanagement.exception.NotFoundException;
-import kr.swdl.foodingredientmanagement.exception.UpdateFailedException;
+import kr.swdl.foodingredientmanagement.exception.*;
 import org.springframework.core.Ordered;
 import org.springframework.core.annotation.Order;
 import org.springframework.http.HttpStatus;
@@ -15,19 +12,18 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.NoSuchElementException;
 
-@RestControllerAdvice(annotations = RestController.class)
-@Order(Ordered.HIGHEST_PRECEDENCE)
+@RestControllerAdvice
 public class RestControllerAdviceExceptionHandler {
 
-    @ExceptionHandler(BusinessException.class)
-    public ResponseEntity<?> handleBusinessException(BusinessException e) {
+    @ExceptionHandler({
+            BusinessException.class,
+            NoSuchElementException.class,
+
+    })
+    public ResponseEntity<?> handleException(RuntimeException e) {
         return ResponseEntity.status(mappingExceptionToHttpStatus(e)).body(e.getClass().toString());
     }
 
-    @ExceptionHandler(NoSuchElementException.class)
-    public ResponseEntity<?> handleBusinessException(NoSuchElementException e) {
-        return ResponseEntity.status(mappingExceptionToHttpStatus(e)).body(e.getClass().toString());
-    }
 
     private HttpStatus mappingExceptionToHttpStatus(RuntimeException e) {
         if (e instanceof NotFoundException
