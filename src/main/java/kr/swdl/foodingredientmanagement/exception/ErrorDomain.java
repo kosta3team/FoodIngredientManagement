@@ -10,5 +10,6 @@ public enum ErrorDomain {
     ORDER_DETAIL,
     ORDER,
     STORE,
-    USER;
+    USER,
+    REFRESHTOKEN;
 }

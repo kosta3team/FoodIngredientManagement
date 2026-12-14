@@ -34,6 +34,9 @@ public class RestControllerAdviceExceptionHandler {
         || e instanceof UpdateFailedException) {
             return HttpStatus.CONFLICT;
         }
+        if (e instanceof InvalidRefreshTokenException) {
+            return HttpStatus.UNAUTHORIZED;
+        }
         return HttpStatus.INTERNAL_SERVER_ERROR; // 분리되지 않은 예외
     }
 }
