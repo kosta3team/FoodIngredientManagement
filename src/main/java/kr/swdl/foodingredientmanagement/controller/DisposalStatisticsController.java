@@ -13,7 +13,7 @@ import java.util.List;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1")
-public class MainPageRestController {
+public class DisposalStatisticsController {
 
     private final DisposalStatisticsService disposalStatisticsService;
 
