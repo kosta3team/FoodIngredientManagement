@@ -43,7 +43,6 @@ public class JwtBasicAuthenticationFilter extends BasicAuthenticationFilter {
             chain.doFilter(request, response);
             return;
         }
-
         try {
             Long userId = jwtTokenProvider.getSubject(token);
             Users user = userRepository.findById(userId)
@@ -71,6 +70,7 @@ public class JwtBasicAuthenticationFilter extends BasicAuthenticationFilter {
     ) throws IOException {
         SecurityContextHolder.clearContext();
         response.setStatus(status);
+        response.getWriter().write("{\"message\":\"" + message + "\"}");
         log.info(message);
     }
 }
