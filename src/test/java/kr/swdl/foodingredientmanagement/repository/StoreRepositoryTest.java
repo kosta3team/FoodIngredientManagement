@@ -1,5 +1,6 @@
 package kr.swdl.foodingredientmanagement.repository;
 
+import kr.swdl.foodingredientmanagement.store.repository.StoreRepository;
 import kr.swdl.foodingredientmanagement.repository.entitiy.Stores;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;

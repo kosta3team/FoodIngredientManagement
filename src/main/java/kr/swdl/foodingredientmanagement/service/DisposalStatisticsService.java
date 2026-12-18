@@ -2,7 +2,7 @@ package kr.swdl.foodingredientmanagement.service;
 
 import kr.swdl.foodingredientmanagement.dto.*;
 import kr.swdl.foodingredientmanagement.repository.DisposalStatisticsRepository;
-import kr.swdl.foodingredientmanagement.repository.StoreRepository;
+import kr.swdl.foodingredientmanagement.store.repository.StoreRepository;
 import kr.swdl.foodingredientmanagement.repository.entitiy.Stores;
 import kr.swdl.foodingredientmanagement.repository.vo.*;
 import lombok.RequiredArgsConstructor;
