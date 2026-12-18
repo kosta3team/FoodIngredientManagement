@@ -1,5 +1,6 @@
 package kr.swdl.foodingredientmanagement.repository;
 
+import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
 import kr.swdl.foodingredientmanagement.dto.IngredientDetailDTO;
 import kr.swdl.foodingredientmanagement.dto.IngredientInsertDTO;
 import kr.swdl.foodingredientmanagement.repository.vo.IngredientListVO;

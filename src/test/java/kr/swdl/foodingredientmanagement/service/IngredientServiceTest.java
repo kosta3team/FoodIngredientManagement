@@ -1,8 +1,9 @@
 package kr.swdl.foodingredientmanagement.service;
 
+import kr.swdl.foodingredientmanagement.ingredient.service.IngredientService;
 import com.github.pagehelper.PageInfo;
 import kr.swdl.foodingredientmanagement.dto.*;
-import kr.swdl.foodingredientmanagement.repository.IngredientRepository;
+import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
 import kr.swdl.foodingredientmanagement.repository.vo.IngredientListVO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;

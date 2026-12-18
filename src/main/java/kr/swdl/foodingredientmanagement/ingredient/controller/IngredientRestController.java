@@ -1,8 +1,8 @@
-package kr.swdl.foodingredientmanagement.controller;
+package kr.swdl.foodingredientmanagement.ingredient.controller;
 
 import com.github.pagehelper.PageInfo;
 import kr.swdl.foodingredientmanagement.dto.*;
-import kr.swdl.foodingredientmanagement.service.IngredientService;
+import kr.swdl.foodingredientmanagement.ingredient.service.IngredientService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
