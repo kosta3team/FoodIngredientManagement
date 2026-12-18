@@ -30,6 +30,12 @@
         <java.version>21</java.version>
     </properties>
     <dependencies>
+        <!-- Source: https://springdoc.org/#modules:~:text=%3C/dependency%3E-,3.4.%20Swagger%2DUI%20%EC%A7%80%EC%9B%90,-Swagger%20UI%EB%8A%94 -->
+        <dependency>
+            <groupId>org.springdoc</groupId>
+            <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
+            <version>3.3.0</version>
+        </dependency>
         <!-- Source: https://mvnrepository.com/artifact/com.auth0/java-jwt -->
         <dependency>
             <groupId>com.auth0</groupId>
