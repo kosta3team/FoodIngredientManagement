@@ -1,5 +1,6 @@
 package kr.swdl.foodingredientmanagement.repository;
 
+import kr.swdl.foodingredientmanagement.disposal.repository.DisposalsRepository;
 import kr.swdl.foodingredientmanagement.repository.vo.DisposalDetailVO;
 import kr.swdl.foodingredientmanagement.repository.vo.HQDisposalListVO;
 import kr.swdl.foodingredientmanagement.dto.HqDisposalSerachFilterDTO;

@@ -1,5 +1,6 @@
 package kr.swdl.foodingredientmanagement.repository;
 
+import kr.swdl.foodingredientmanagement.disposal.repository.DisposalAppInfosRepository;
 import kr.swdl.foodingredientmanagement.repository.entitiy.DisposalAppInfos;
 import lombok.Data;
 import lombok.extern.slf4j.Slf4j;

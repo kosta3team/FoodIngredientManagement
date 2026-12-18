@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.repository;
+package kr.swdl.foodingredientmanagement.disposal.repository;
 
 import kr.swdl.foodingredientmanagement.dto.*;
 import kr.swdl.foodingredientmanagement.repository.vo.DisposalDetailVO;

@@ -1,19 +1,20 @@
-package kr.swdl.foodingredientmanagement.service;
+package kr.swdl.foodingredientmanagement.disposal.service;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import kr.swdl.foodingredientmanagement.repository.DisposalsRepository;
+import kr.swdl.foodingredientmanagement.disposal.repository.DisposalsRepository;
 import kr.swdl.foodingredientmanagement.dto.*;
 import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
 import kr.swdl.foodingredientmanagement.exception.NotFoundException;
 import kr.swdl.foodingredientmanagement.exception.UpdateFailedException;
-import kr.swdl.foodingredientmanagement.repository.DisposalAppInfosRepository;
+import kr.swdl.foodingredientmanagement.disposal.repository.DisposalAppInfosRepository;
 import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
 import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
 import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
 import kr.swdl.foodingredientmanagement.repository.entitiy.DisposalAppInfos;
 import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
 import kr.swdl.foodingredientmanagement.repository.vo.*;
+import kr.swdl.foodingredientmanagement.disposal.service.ImageHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
