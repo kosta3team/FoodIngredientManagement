@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.controller;
+package kr.swdl.foodingredientmanagement.inventory.controller;
 
 import com.github.pagehelper.PageInfo;
 import kr.swdl.foodingredientmanagement.controller.request.HQInventorySearchRequestDTO;
@@ -11,7 +11,7 @@ import kr.swdl.foodingredientmanagement.dto.InventoryBatchResponseDTO;
 import kr.swdl.foodingredientmanagement.dto.InventoryDisposalRequestDTO;
 import kr.swdl.foodingredientmanagement.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.security.util.AuthUser;
-import kr.swdl.foodingredientmanagement.service.InventoryService;
+import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

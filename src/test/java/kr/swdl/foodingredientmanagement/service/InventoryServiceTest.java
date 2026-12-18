@@ -1,5 +1,6 @@
 package kr.swdl.foodingredientmanagement.service;
 
+import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
 import com.github.pagehelper.PageInfo;
 import kr.swdl.foodingredientmanagement.controller.request.HQInventorySearchRequestDTO;
 import kr.swdl.foodingredientmanagement.controller.request.StoreInventorySearchRequestDTO;

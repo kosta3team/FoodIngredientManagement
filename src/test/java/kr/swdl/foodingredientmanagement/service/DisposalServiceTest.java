@@ -5,7 +5,7 @@ import kr.swdl.foodingredientmanagement.repository.DisposalsRepository;
 import kr.swdl.foodingredientmanagement.dto.*;
 import kr.swdl.foodingredientmanagement.repository.DisposalAppInfosRepository;
 import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
-import kr.swdl.foodingredientmanagement.repository.InventoryRepository;
+import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
 import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
 import kr.swdl.foodingredientmanagement.repository.entitiy.DisposalAppInfos;
 import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
