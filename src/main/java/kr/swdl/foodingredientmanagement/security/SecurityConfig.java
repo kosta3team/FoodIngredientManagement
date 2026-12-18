@@ -44,7 +44,11 @@ public class SecurityConfig {
                                 "/loginView",
                                 "/css/**",
                                 "/js/**",
-                                "/auth/**"
+                                "/auth/**",
+                                // swagger
+                                "/v3/api-docs/**",
+                                "/swagger-ui/**",
+                                "/swagger-ui.html"
                         ).permitAll()
                         .requestMatchers("/join").hasRole("HQ_ADMIN")
                         .requestMatchers("/hq/admin/**").hasRole("HQ_ADMIN")
