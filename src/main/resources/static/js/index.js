@@ -1,4 +1,3 @@
-const statisticsUrl = '/api/v1'; // 공통 api 주소
 
 /* ==================== 상단 카드 ==================== */
 
@@ -44,6 +43,68 @@ const storeTypeRows = document.querySelector('#storeTypeRows');
 const storeIngredientQuantityRows = document.querySelector('#storeIngredientQuantityRows');
 const storeIngredientCountRows = document.querySelector('#storeIngredientCountRows');
 
+
+/* ==================== api 매핑 ==================== */
+const API_BASE_URL = 'http://localhost:8881'; // 서버 주소
+const statisticsUrl = '/api/v1'; // 공통 api 경로
+
+// 진행 중인 재발급 요청 (동시에 여러 요청이 만료돼도 재발급은 한 번만 보내기 위함)
+// 같은 RT로 두 번 재발급하면 서버가 탈취로 판단해 RT를 삭제한다
+let reissuePromise = null;
+
+const reissue = function () {
+    if (!reissuePromise) {
+        reissuePromise = fetch(API_BASE_URL + '/auth/reissue', {
+            method: 'POST',
+            credentials: 'include'                    // RT 쿠키 전송, 새 쿠키 저장
+        })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('재발급 실패: ' + response.status);
+                }
+                sessionStorage.__au__ = response.headers.get('Authorization');
+            })
+            .finally(() => {
+                reissuePromise = null;
+            });
+    }
+    return reissuePromise;
+};
+
+const goLogin = function () {
+    sessionStorage.removeItem('__au__');
+    location.href = '/login.html';
+};
+
+// 모든 API 요청은 이 함수로
+const apiFetch = function (url, options) {
+    options = options || {}; // 객체가 비어있으면 빈 객체로 초기화
+    options.headers = Object.assign({}, options.headers, { // 헤더에 AT 담기
+        'Authorization': sessionStorage.__au__
+    });
+
+    return fetch(API_BASE_URL + url, options)
+        .then(response => { // url 에 메세지 전달
+            if (response.status !== 401) {
+                return response;
+            }
+
+            return response.json().then(body => {
+                if (body.message === 'TOKEN_EXPIRED' && !options.retried) {
+                    options.retried = true; // 재요청은 한 번만
+                    return reissue()
+                        .then(
+                            () => apiFetch(url, options), // 토큰 만료로 실패했던 api 재요청
+                            error => { // 재발급 실패시 로그인
+                                goLogin();
+                                throw error;
+                            });
+                }
+                goLogin();                                // INVALID_TOKEN, NOT_FOUND
+                throw new Error(body.message);
+            });
+        });
+};
 
 /* ==================== 그래프 상수 ==================== */
 
@@ -176,7 +237,7 @@ function renderRows(tbody, colspan, data, render) {
 
 function fetchStatistics(url, tbody, colspan, render) {
 
-    fetch(url, {
+    apiFetch(url, {
         method: 'GET'
     })
         .then(response => {
@@ -351,7 +412,7 @@ function drawTrend(type, data) {
 
         const y = bottom - height * value / maxY;
 
-        return { x, y, value };
+        return {x, y, value};
     });
 
     /* 꺾은선 */
@@ -804,15 +865,11 @@ function getStoreIngredientCountRates(storeId) {
 
 const getMainDashboard = function () {
 
-    return fetch(statisticsUrl + '/main/dashboard', {
-        method: 'GET'
-    })
+    return apiFetch(statisticsUrl + '/main/dashboard', {method: 'GET'})
         .then(response => {
-
             if (!response.ok) {
                 throw new Error('서버 요청 실패: ' + response.status);
             }
-
             return response.json();
         })
         .then(data => {
