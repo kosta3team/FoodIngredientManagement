@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.repository;
+package kr.swdl.foodingredientmanagement.user.repository;
 
 import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
 import org.springframework.data.jpa.repository.JpaRepository;

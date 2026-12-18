@@ -8,7 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
 import kr.swdl.foodingredientmanagement.exception.NotFoundException;
-import kr.swdl.foodingredientmanagement.repository.UserRepository;
+import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
 import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.authentication.AuthenticationManager;

@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.controller;
+package kr.swdl.foodingredientmanagement.user.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
