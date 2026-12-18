@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/auth")
 public class AuthController {
 
-
     private final AuthService authService;
     private final RefreshTokenCookieHandler refreshTokenCookieHandler;
 
