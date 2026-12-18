@@ -6,7 +6,6 @@ import kr.swdl.foodingredientmanagement.repository.StoreRepository;
 import kr.swdl.foodingredientmanagement.repository.entitiy.Stores;
 import kr.swdl.foodingredientmanagement.repository.vo.*;
 import lombok.RequiredArgsConstructor;
-import org.apache.ibatis.annotations.Param;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
