@@ -1,5 +1,6 @@
 package kr.swdl.foodingredientmanagement.service;
 
+import kr.swdl.foodingredientmanagement.disposalstatics.service.DisposalStatisticsService;
 import kr.swdl.foodingredientmanagement.dto.*;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;

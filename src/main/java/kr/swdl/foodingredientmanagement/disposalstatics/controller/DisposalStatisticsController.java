@@ -1,8 +1,8 @@
-package kr.swdl.foodingredientmanagement.controller;
+package kr.swdl.foodingredientmanagement.disposalstatics.controller;
 
 import kr.swdl.foodingredientmanagement.controller.response.MainDashboardResponseDTO;
 import kr.swdl.foodingredientmanagement.dto.*;
-import kr.swdl.foodingredientmanagement.service.DisposalStatisticsService;
+import kr.swdl.foodingredientmanagement.disposalstatics.service.DisposalStatisticsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;

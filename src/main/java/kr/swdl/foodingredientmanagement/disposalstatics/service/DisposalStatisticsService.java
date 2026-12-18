@@ -1,7 +1,7 @@
-package kr.swdl.foodingredientmanagement.service;
+package kr.swdl.foodingredientmanagement.disposalstatics.service;
 
 import kr.swdl.foodingredientmanagement.dto.*;
-import kr.swdl.foodingredientmanagement.repository.DisposalStatisticsRepository;
+import kr.swdl.foodingredientmanagement.disposalstatics.repository.DisposalStatisticsRepository;
 import kr.swdl.foodingredientmanagement.store.repository.StoreRepository;
 import kr.swdl.foodingredientmanagement.repository.entitiy.Stores;
 import kr.swdl.foodingredientmanagement.repository.vo.*;
