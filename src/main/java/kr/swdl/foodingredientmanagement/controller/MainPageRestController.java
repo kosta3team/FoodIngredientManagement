@@ -2,7 +2,7 @@ package kr.swdl.foodingredientmanagement.controller;
 
 import kr.swdl.foodingredientmanagement.controller.response.MainDashboardResponseDTO;
 import kr.swdl.foodingredientmanagement.dto.*;
-import kr.swdl.foodingredientmanagement.service.DisposalStaticsService;
+import kr.swdl.foodingredientmanagement.service.DisposalStatisticsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,13 +15,13 @@ import java.util.List;
 @RequestMapping("/api/v1")
 public class MainPageRestController {
 
-    private final DisposalStaticsService disposalStaticsService;
+    private final DisposalStatisticsService disposalStatisticsService;
 
 
     // 메인 페이지 대시보드 (상단 카드, 그래프, 전체 직영점 통계)
     @GetMapping("/main/dashboard")
     public ResponseEntity<?> getMainDashboard() {
-        MainDashboardDTO dto = disposalStaticsService.getMainDashboard(LocalDate.now());
+        MainDashboardDTO dto = disposalStatisticsService.getMainDashboard(LocalDate.now());
         return ResponseEntity.ok(MainDashboardResponseDTO.builder()
                 .summary(dto.getSummary())
                 .selectedStoreId(dto.getSelectedStoreId())
@@ -44,7 +44,7 @@ public class MainPageRestController {
             @PathVariable("storeId") Long storeId
     ) {
 
-        return disposalStaticsService
+        return disposalStatisticsService
                 .getDisposalCostsByIngredientForStore(
                         storeId,
                         null,
@@ -60,7 +60,7 @@ public class MainPageRestController {
             @PathVariable("storeId") Long storeId
     ) {
 
-        return disposalStaticsService
+        return disposalStatisticsService
                 .getDisposalTypeRatesByStore(storeId);
     }
 
@@ -72,7 +72,7 @@ public class MainPageRestController {
             @PathVariable("storeId") Long storeId
     ) {
 
-        return disposalStaticsService
+        return disposalStatisticsService
                 .getStoreIngredientDisposalQuantityRates(storeId);
     }
 
@@ -84,7 +84,7 @@ public class MainPageRestController {
             @PathVariable("storeId") Long storeId
     ) {
 
-        return disposalStaticsService
+        return disposalStatisticsService
                 .getStoreIngredientDisposalRates(
                         storeId,
                         null,

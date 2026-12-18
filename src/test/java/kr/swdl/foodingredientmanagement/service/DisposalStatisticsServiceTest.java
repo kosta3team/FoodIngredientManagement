@@ -12,15 +12,15 @@ import java.util.List;
 
 @SpringBootTest
 @Slf4j
-public class DisposalStaticsServiceTest {
+public class DisposalStatisticsServiceTest {
 
 
     @Autowired
-    private DisposalStaticsService disposalStaticsService;
+    private DisposalStatisticsService disposalStatisticsService;
 
     @Test
     public void 발주대비_폐기율_현재일시_누적() {
-        double rate = disposalStaticsService
+        double rate = disposalStatisticsService
                 .getOrderDisposalRateUntilNow(null, null);
 
         log.info("{}", rate);
@@ -29,7 +29,7 @@ public class DisposalStaticsServiceTest {
     @Test
     public void 직영점별_발주_대비_폐기율() {
         List<StoreOrderDisposalRateDTO> orderDisposalRatesByStore =
-                disposalStaticsService
+                disposalStatisticsService
                         .getOrderDisposalRatesByStore(null, null);
 
         for (StoreOrderDisposalRateDTO info : orderDisposalRatesByStore) {
@@ -40,7 +40,7 @@ public class DisposalStaticsServiceTest {
     @Test
     public void 특정직영점_식재료별_발주_대비_폐기율() {
         List<IngredientDisposalRateToOrderByStoreDTO> list =
-                disposalStaticsService
+                disposalStatisticsService
                         .getStoreIngredientDisposalRates(1L, null, null);
 
         for (IngredientDisposalRateToOrderByStoreDTO info : list) {
@@ -51,7 +51,7 @@ public class DisposalStaticsServiceTest {
     @Test
     public void 전체직영점_식재료별_폐기_비용() {
         List<DisposalCostByIngredientDTO> disposalCostsByIngredient =
-                disposalStaticsService
+                disposalStatisticsService
                         .getDisposalCostsByIngredient(null, null);
 
         for (DisposalCostByIngredientDTO info : disposalCostsByIngredient) {
@@ -62,7 +62,7 @@ public class DisposalStaticsServiceTest {
     @Test
     public void 특정직영점_식재료별_폐기_비용() {
         List<DisposalCostByIngredientDTO> disposalCostsByIngredientForStore =
-                disposalStaticsService
+                disposalStatisticsService
                         .getDisposalCostsByIngredientForStore(1L, null, null);
 
         for (DisposalCostByIngredientDTO info : disposalCostsByIngredientForStore) {
@@ -73,7 +73,7 @@ public class DisposalStaticsServiceTest {
     @Test
     public void 직영점별_폐기_비용_순위() {
         List<DisposalCostRankingStoreInfoDTO> storeDisposalCostRanking =
-                disposalStaticsService
+                disposalStatisticsService
                         .getStoreDisposalCostRanking(LocalDate.now().minusDays(4));
 
         log.info("{}", LocalDate.now().minusDays(4));
@@ -86,7 +86,7 @@ public class DisposalStaticsServiceTest {
     @Test
     public void 일자별_폐기_비용_및_수량() {
         List<DailyDisposalTotalDTO> dailyDisposalTotalsForPeriod =
-                disposalStaticsService
+                disposalStatisticsService
                         .getDailyDisposalTotalsForPeriod(LocalDate.now(), 7);
 
         for (DailyDisposalTotalDTO info : dailyDisposalTotalsForPeriod) {
@@ -100,7 +100,7 @@ public class DisposalStaticsServiceTest {
         Long storeId = 1L;
 
         List<StoreIngredientDisposalQuantityRateDTO> result =
-                disposalStaticsService
+                disposalStatisticsService
                         .getStoreIngredientDisposalQuantityRates(storeId);
 
         Assertions.assertNotNull(result);
@@ -133,7 +133,7 @@ public class DisposalStaticsServiceTest {
     void 전체_식재료별_발주_수량_대비_폐기_수량_비율_조회() {
 
         List<IngredientDisposalQuantityRateDTO> result =
-                disposalStaticsService
+                disposalStatisticsService
                         .getIngredientDisposalQuantityRates();
 
         Assertions.assertNotNull(result);
@@ -166,7 +166,7 @@ public class DisposalStaticsServiceTest {
         Long storeId = 1L;
 
         List<StoreDisposalTypeRateDTO> result =
-                disposalStaticsService
+                disposalStatisticsService
                         .getDisposalTypeRatesByStore(storeId);
 
         Assertions.assertNotNull(result);
@@ -218,7 +218,7 @@ public class DisposalStaticsServiceTest {
     void 전체_폐기_유형별_비율_조회() {
 
         List<DisposalTypeRateDTO> result =
-                disposalStaticsService
+                disposalStatisticsService
                         .getDisposalTypeRates();
 
         Assertions.assertNotNull(result);
