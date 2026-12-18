@@ -1,11 +1,11 @@
-package kr.swdl.foodingredientmanagement.controller;
+package kr.swdl.foodingredientmanagement.order.controller;
 
 import com.github.pagehelper.PageInfo;
 import kr.swdl.foodingredientmanagement.controller.request.*;
 import kr.swdl.foodingredientmanagement.dto.*;
 import kr.swdl.foodingredientmanagement.repository.vo.*;
 import kr.swdl.foodingredientmanagement.security.AppUserDetails;
-import kr.swdl.foodingredientmanagement.service.OrderService;
+import kr.swdl.foodingredientmanagement.order.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;

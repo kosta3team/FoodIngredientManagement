@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.repository;
+package kr.swdl.foodingredientmanagement.order.repository;
 
 import kr.swdl.foodingredientmanagement.controller.request.OrderRequestDTO;
 import kr.swdl.foodingredientmanagement.repository.vo.*;

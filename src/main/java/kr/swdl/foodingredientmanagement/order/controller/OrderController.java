@@ -1,5 +1,5 @@
 
-package kr.swdl.foodingredientmanagement.controller;
+package kr.swdl.foodingredientmanagement.order.controller;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

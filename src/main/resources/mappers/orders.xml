@@ -3,7 +3,7 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="kr.swdl.foodingredientmanagement.repository.OrderRepository">
+<mapper namespace="kr.swdl.foodingredientmanagement.order.repository.OrderRepository">
 
     <insert id="addOrder"
             parameterType="kr.swdl.foodingredientmanagement.repository.vo.OrderVO"

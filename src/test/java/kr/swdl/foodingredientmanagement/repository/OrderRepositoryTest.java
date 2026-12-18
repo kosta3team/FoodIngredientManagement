@@ -1,5 +1,7 @@
 package kr.swdl.foodingredientmanagement.repository;
 
+import kr.swdl.foodingredientmanagement.order.repository.OrderDetailsRepository;
+import kr.swdl.foodingredientmanagement.order.repository.OrderRepository;
 import kr.swdl.foodingredientmanagement.dto.OrderStatusCountDTO;
 import kr.swdl.foodingredientmanagement.repository.vo.*;
 import lombok.extern.slf4j.Slf4j;

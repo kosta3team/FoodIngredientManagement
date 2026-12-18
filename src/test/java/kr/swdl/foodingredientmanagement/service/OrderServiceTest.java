@@ -1,12 +1,13 @@
 package kr.swdl.foodingredientmanagement.service;
 
+import kr.swdl.foodingredientmanagement.order.service.OrderService;
 import com.github.pagehelper.PageInfo;
 import kr.swdl.foodingredientmanagement.controller.request.OrderDetailDateUpdateDTO;
 import kr.swdl.foodingredientmanagement.controller.request.OrderDetailRequestDTO;
 import kr.swdl.foodingredientmanagement.controller.request.OrderRequestDTO;
 import kr.swdl.foodingredientmanagement.dto.*;
-import kr.swdl.foodingredientmanagement.repository.OrderDetailsRepository;
-import kr.swdl.foodingredientmanagement.repository.OrderRepository;
+import kr.swdl.foodingredientmanagement.order.repository.OrderDetailsRepository;
+import kr.swdl.foodingredientmanagement.order.repository.OrderRepository;
 import kr.swdl.foodingredientmanagement.repository.vo.*;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
