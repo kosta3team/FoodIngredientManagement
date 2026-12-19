@@ -2,12 +2,12 @@ package kr.swdl.foodingredientmanagement.security;
 
 
 import com.auth0.jwt.exceptions.JWTVerificationException;
-import kr.swdl.foodingredientmanagement.dto.UpdatedTokenDTO;
+import kr.swdl.foodingredientmanagement.security.dto.UpdatedTokenDTO;
 import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
 import kr.swdl.foodingredientmanagement.exception.InvalidRefreshTokenException;
 import kr.swdl.foodingredientmanagement.exception.NotFoundException;
 import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
-import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
+import kr.swdl.foodingredientmanagement.user.entity.Users;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

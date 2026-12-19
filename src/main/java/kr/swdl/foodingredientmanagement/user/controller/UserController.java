@@ -1,6 +1,6 @@
 package kr.swdl.foodingredientmanagement.user.controller;
 
-import kr.swdl.foodingredientmanagement.controller.request.UserJoinRequestDTO;
+import kr.swdl.foodingredientmanagement.user.dto.UserJoinRequestDTO;
 import kr.swdl.foodingredientmanagement.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;

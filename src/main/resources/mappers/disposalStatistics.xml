@@ -27,7 +27,7 @@
 
     <!-- 2. 직영점별 발주 대비 통폐기율 -->
     <select id="getOrderDisposalRatesByStore"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.StoreOrderDisposalRateVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.StoreOrderDisposalRateVO">
         SELECT s.store_id AS storeId,
         s.store_name AS storeName,
         COUNT(od.order_detail_id) AS totalOrderCount,
@@ -51,7 +51,7 @@
 
     <!-- 3. 특정 직영점 식재료별 발주 대비 통폐기율 -->
     <select id="getStoreIngredientDisposalRates"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.IngredientDisposalRateToOrderByStoreVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.IngredientDisposalRateToOrderByStoreVO">
         SELECT s.store_id AS storeId,
         s.store_name AS storeName,
         i.ingredient_id AS ingredientId,
@@ -79,7 +79,7 @@
 
     <!-- 4. 전체 직영점의 식재료별 통폐기 비용 -->
     <select id="getDisposalCostsByIngredient"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.DisposalCostByIngredientVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalCostByIngredientVO">
         SELECT i.ingredient_id AS ingredientId,
         i.ingredient_name AS ingredientName,
         SUM(d.disposal_price) AS totalDisposalPrice,
@@ -99,7 +99,7 @@
 
     <!-- 5. 특정 직영점의 식재료별 폐기 비용 -->
     <select id="getDisposalCostsByIngredientForStore"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.DisposalCostByIngredientVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalCostByIngredientVO">
         SELECT i.ingredient_id AS ingredientId,
         i.ingredient_name AS ingredientName,
         SUM(d.disposal_price) AS totalDisposalPrice,
@@ -124,7 +124,7 @@
     <!-- 날을 받으면 특정 날의 랭키 산정 -->
     <!-- 6. 직영점별 폐기 비용 순위 -->
     <select id="getStoreDisposalCostRanking"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.DisposalCostRankingStoreInfoVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalCostRankingStoreInfoVO">
         SELECT
         s.store_id AS storeId,
         s.store_name AS storeName,
@@ -149,7 +149,7 @@
 
     <!-- 7. 최근 7일간 일자별 폐기 비용 및 수량 -->
     <select id="getDailyDisposalTotalsForPeriod"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.DailyDisposalTotalVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.DailyDisposalTotalVO">
         SELECT
             DATE(d.disposal_app_at) AS disposalDate,
             COUNT(d.disposal_id) AS disposalCount,
@@ -166,7 +166,7 @@
 
     <!-- 폐기 수량 / 발주 수량 (특정 직영점) -->
     <select id="getStoreIngredientDisposalQuantityRates"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.StoreIngredientDisposalQuantityRateVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.StoreIngredientDisposalQuantityRateVO">
 
         SELECT
             s.store_id AS storeId,
@@ -211,7 +211,7 @@
     </select>
     <!-- 폐기 수량 / 발주 수량 (전체 직영점) -->
     <select id="getIngredientDisposalQuantityRates"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.IngredientDisposalQuantityRateVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.IngredientDisposalQuantityRateVO">
 
         SELECT
             i.ingredient_id AS ingredientId,
@@ -251,7 +251,7 @@
     </select>
     <!-- 특정 직영점 폐기 사유 (각 폐기 사유별 퍼세튼, 전체는 1) -->
     <select id="getDisposalTypeRatesByStore"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.StoreDisposalTypeRateVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.StoreDisposalTypeRateVO">
 
         SELECT
             s.store_id AS storeId,
@@ -286,7 +286,7 @@
     </select>
     <!-- 직영점 전체 폐기 사유 -->
     <select id="getDisposalTypeRates"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.DisposalTypeRateVO">
+            resultType="kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalTypeRateVO">
 
         SELECT
             d.disposal_type AS disposalType,

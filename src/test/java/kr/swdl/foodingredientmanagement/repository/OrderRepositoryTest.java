@@ -2,8 +2,14 @@ package kr.swdl.foodingredientmanagement.repository;
 
 import kr.swdl.foodingredientmanagement.order.repository.OrderDetailsRepository;
 import kr.swdl.foodingredientmanagement.order.repository.OrderRepository;
-import kr.swdl.foodingredientmanagement.dto.OrderStatusCountDTO;
-import kr.swdl.foodingredientmanagement.repository.vo.*;
+import kr.swdl.foodingredientmanagement.order.dto.OrderStatusCountDTO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderDetailDateUpdateVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderDetailVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderInfoVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderListVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderProgressVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderStatusVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderVO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

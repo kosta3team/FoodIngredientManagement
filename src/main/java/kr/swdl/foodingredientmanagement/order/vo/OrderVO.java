@@ -1,0 +1,16 @@
+package kr.swdl.foodingredientmanagement.order.vo;
+
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Data
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
+public class OrderVO {
+    private Long orderId;
+    private Long userId;
+    private Long storeId;
+}

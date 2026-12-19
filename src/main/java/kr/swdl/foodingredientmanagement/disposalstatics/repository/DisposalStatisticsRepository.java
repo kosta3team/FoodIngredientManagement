@@ -1,6 +1,14 @@
 package kr.swdl.foodingredientmanagement.disposalstatics.repository;
 
-import kr.swdl.foodingredientmanagement.repository.vo.*;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.DailyDisposalTotalVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalCostByIngredientVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalCostRankingStoreInfoVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalTypeRateVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.IngredientDisposalQuantityRateVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.IngredientDisposalRateToOrderByStoreVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.StoreDisposalTypeRateVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.StoreIngredientDisposalQuantityRateVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.StoreOrderDisposalRateVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

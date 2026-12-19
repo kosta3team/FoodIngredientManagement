@@ -1,12 +1,12 @@
 package kr.swdl.foodingredientmanagement.repository;
 
 import kr.swdl.foodingredientmanagement.disposal.repository.DisposalsRepository;
-import kr.swdl.foodingredientmanagement.repository.vo.DisposalDetailVO;
-import kr.swdl.foodingredientmanagement.repository.vo.HQDisposalListVO;
-import kr.swdl.foodingredientmanagement.dto.HqDisposalSerachFilterDTO;
-import kr.swdl.foodingredientmanagement.repository.vo.StoreDisposalListVO;
-import kr.swdl.foodingredientmanagement.dto.StoreDisposalSerachFilterDTO;
-import kr.swdl.foodingredientmanagement.repository.vo.DisposalVO;
+import kr.swdl.foodingredientmanagement.disposal.vo.DisposalDetailVO;
+import kr.swdl.foodingredientmanagement.disposal.vo.HQDisposalListVO;
+import kr.swdl.foodingredientmanagement.disposal.dto.HqDisposalSerachFilterDTO;
+import kr.swdl.foodingredientmanagement.disposal.vo.StoreDisposalListVO;
+import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalSerachFilterDTO;
+import kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

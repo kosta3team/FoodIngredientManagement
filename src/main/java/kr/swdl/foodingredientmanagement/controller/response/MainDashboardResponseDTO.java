@@ -1,6 +1,13 @@
 package kr.swdl.foodingredientmanagement.controller.response;
 
-import kr.swdl.foodingredientmanagement.dto.*;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DailyDisposalTotalDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DailyDisposalTrendDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalCostByIngredientDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalCostRankingStoreInfoDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalTypeRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.IngredientDisposalQuantityRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.MainDashboardSummaryDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.StoreOrderDisposalRateDTO;
 import lombok.Builder;
 import lombok.Data;
 

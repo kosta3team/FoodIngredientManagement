@@ -1,7 +1,15 @@
 package kr.swdl.foodingredientmanagement.service;
 
 import kr.swdl.foodingredientmanagement.disposalstatics.service.DisposalStatisticsService;
-import kr.swdl.foodingredientmanagement.dto.*;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DailyDisposalTotalDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalCostByIngredientDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalCostRankingStoreInfoDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalTypeRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.IngredientDisposalQuantityRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.IngredientDisposalRateToOrderByStoreDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.StoreDisposalTypeRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.StoreIngredientDisposalQuantityRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.StoreOrderDisposalRateDTO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

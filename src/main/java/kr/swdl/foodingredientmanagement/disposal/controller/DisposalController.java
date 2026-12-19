@@ -1,6 +1,6 @@
 package kr.swdl.foodingredientmanagement.disposal.controller;
 
-import kr.swdl.foodingredientmanagement.disposal.service.DisposalCategoryService;
+import kr.swdl.foodingredientmanagement.disposalcategory.service.DisposalCategoryService;
 import kr.swdl.foodingredientmanagement.disposal.service.DisposalService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;

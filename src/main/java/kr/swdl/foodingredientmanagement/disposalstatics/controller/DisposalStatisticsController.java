@@ -1,7 +1,11 @@
 package kr.swdl.foodingredientmanagement.disposalstatics.controller;
 
 import kr.swdl.foodingredientmanagement.controller.response.MainDashboardResponseDTO;
-import kr.swdl.foodingredientmanagement.dto.*;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalCostByIngredientDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.IngredientDisposalRateToOrderByStoreDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.MainDashboardDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.StoreDisposalTypeRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.StoreIngredientDisposalQuantityRateDTO;
 import kr.swdl.foodingredientmanagement.disposalstatics.service.DisposalStatisticsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

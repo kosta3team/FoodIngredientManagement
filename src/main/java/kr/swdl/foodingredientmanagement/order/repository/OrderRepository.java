@@ -1,7 +1,13 @@
 package kr.swdl.foodingredientmanagement.order.repository;
 
-import kr.swdl.foodingredientmanagement.controller.request.OrderRequestDTO;
-import kr.swdl.foodingredientmanagement.repository.vo.*;
+import kr.swdl.foodingredientmanagement.order.dto.OrderRequestDTO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderInfoVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderIngredientVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderListVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderProgressVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderStatusVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderStoreSearchVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

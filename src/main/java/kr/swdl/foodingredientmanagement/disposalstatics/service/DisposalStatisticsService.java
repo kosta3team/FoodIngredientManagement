@@ -1,10 +1,29 @@
 package kr.swdl.foodingredientmanagement.disposalstatics.service;
 
-import kr.swdl.foodingredientmanagement.dto.*;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DailyDisposalTotalDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DailyDisposalTrendDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalCostByIngredientDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalCostRankingStoreInfoDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalTypeRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.IngredientDisposalQuantityRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.IngredientDisposalRateToOrderByStoreDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.MainDashboardDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.MainDashboardSummaryDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.StoreDisposalTypeRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.StoreIngredientDisposalQuantityRateDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.StoreOrderDisposalRateDTO;
 import kr.swdl.foodingredientmanagement.disposalstatics.repository.DisposalStatisticsRepository;
-import kr.swdl.foodingredientmanagement.store.repository.StoreRepository;
-import kr.swdl.foodingredientmanagement.repository.entitiy.Stores;
-import kr.swdl.foodingredientmanagement.repository.vo.*;
+import kr.swdl.foodingredientmanagement.disposalstatics.repository.StoreRepository;
+import kr.swdl.foodingredientmanagement.disposalstatics.entity.Stores;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.DailyDisposalTotalVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalCostByIngredientVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalCostRankingStoreInfoVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.DisposalTypeRateVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.IngredientDisposalQuantityRateVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.IngredientDisposalRateToOrderByStoreVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.StoreDisposalTypeRateVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.StoreIngredientDisposalQuantityRateVO;
+import kr.swdl.foodingredientmanagement.disposalstatics.vo.StoreOrderDisposalRateVO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 

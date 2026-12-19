@@ -1,6 +1,6 @@
 package kr.swdl.foodingredientmanagement.security;
 
-import kr.swdl.foodingredientmanagement.dto.UpdatedTokenDTO;
+import kr.swdl.foodingredientmanagement.security.dto.UpdatedTokenDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;

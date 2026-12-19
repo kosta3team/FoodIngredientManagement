@@ -1,15 +1,15 @@
 package kr.swdl.foodingredientmanagement.inventory.controller;
 
 import com.github.pagehelper.PageInfo;
-import kr.swdl.foodingredientmanagement.controller.request.HQInventorySearchRequestDTO;
-import kr.swdl.foodingredientmanagement.controller.request.StoreInventorySearchRequestDTO;
-import kr.swdl.foodingredientmanagement.controller.response.HQInventoryDetailResponseDTO;
-import kr.swdl.foodingredientmanagement.controller.response.HQInventoryListResponseDTO;
-import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryDetailResponseDTO;
-import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryListResponseDTO;
-import kr.swdl.foodingredientmanagement.dto.InventoryBatchResponseDTO;
-import kr.swdl.foodingredientmanagement.dto.InventoryDisposalRequestDTO;
-import kr.swdl.foodingredientmanagement.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.HQInventorySearchRequestDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventorySearchRequestDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.HQInventoryDetailResponseDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.HQInventoryListResponseDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryDetailResponseDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryListResponseDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.InventoryBatchResponseDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.InventoryDisposalRequestDTO;
+import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.security.util.AuthUser;
 import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
 import lombok.RequiredArgsConstructor;

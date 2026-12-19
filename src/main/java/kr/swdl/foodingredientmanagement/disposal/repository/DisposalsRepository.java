@@ -1,10 +1,11 @@
 package kr.swdl.foodingredientmanagement.disposal.repository;
 
-import kr.swdl.foodingredientmanagement.dto.*;
-import kr.swdl.foodingredientmanagement.repository.vo.DisposalDetailVO;
-import kr.swdl.foodingredientmanagement.repository.vo.DisposalVO;
-import kr.swdl.foodingredientmanagement.repository.vo.HQDisposalListVO;
-import kr.swdl.foodingredientmanagement.repository.vo.StoreDisposalListVO;
+import kr.swdl.foodingredientmanagement.disposal.dto.HqDisposalSerachFilterDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalSerachFilterDTO;
+import kr.swdl.foodingredientmanagement.disposal.vo.DisposalDetailVO;
+import kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO;
+import kr.swdl.foodingredientmanagement.disposal.vo.HQDisposalListVO;
+import kr.swdl.foodingredientmanagement.disposal.vo.StoreDisposalListVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

@@ -1,6 +1,6 @@
 package kr.swdl.foodingredientmanagement.security.util;
 
-import kr.swdl.foodingredientmanagement.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.security.AppUserDetails;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;

@@ -1,10 +1,16 @@
 package kr.swdl.foodingredientmanagement.disposal.controller;
 
-import kr.swdl.foodingredientmanagement.controller.request.DisposalAppInfoRequestDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.DisposalAppInfoRequestDTO;
 import kr.swdl.foodingredientmanagement.controller.response.DisposalDetailResponseDTO;
-import kr.swdl.foodingredientmanagement.dto.*;
+import kr.swdl.foodingredientmanagement.disposal.dto.DisposalAppInfoDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.DisposalApproveRequestDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDetailDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.HqDisposalSerachFilterDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalSerachFilterDTO;
+import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.security.util.AuthUser;
-import kr.swdl.foodingredientmanagement.disposal.service.DisposalCategoryService;
+import kr.swdl.foodingredientmanagement.disposalcategory.service.DisposalCategoryService;
 import kr.swdl.foodingredientmanagement.disposal.service.DisposalService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;

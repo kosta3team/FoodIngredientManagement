@@ -1,6 +1,6 @@
 package kr.swdl.foodingredientmanagement.disposal.repository;
 
-import kr.swdl.foodingredientmanagement.repository.entitiy.DisposalAppInfos;
+import kr.swdl.foodingredientmanagement.disposal.entity.DisposalAppInfos;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

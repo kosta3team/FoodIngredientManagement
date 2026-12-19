@@ -2,7 +2,7 @@
 package kr.swdl.foodingredientmanagement.security;
 
 import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
-import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
+import kr.swdl.foodingredientmanagement.user.entity.Users;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.userdetails.UserDetails;

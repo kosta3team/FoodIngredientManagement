@@ -1,6 +1,10 @@
 package kr.swdl.foodingredientmanagement.inventory.repository;
 
-import kr.swdl.foodingredientmanagement.repository.vo.*;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryBatchVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryOrderVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryUsageListVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderDetailVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 

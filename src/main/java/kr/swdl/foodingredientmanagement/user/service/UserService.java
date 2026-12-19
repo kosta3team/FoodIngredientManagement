@@ -1,8 +1,8 @@
 package kr.swdl.foodingredientmanagement.user.service;
 
-import kr.swdl.foodingredientmanagement.controller.request.UserJoinRequestDTO;
+import kr.swdl.foodingredientmanagement.user.dto.UserJoinRequestDTO;
 import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
-import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
+import kr.swdl.foodingredientmanagement.user.entity.Users;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
