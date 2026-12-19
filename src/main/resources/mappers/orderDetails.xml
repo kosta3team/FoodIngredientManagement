@@ -19,7 +19,7 @@
 
 
     <insert id="addOrderDetail"
-            parameterType="kr.swdl.foodingredientmanagement.order.vo.OrderDetailVO"
+            parameterType="kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO"
             useGeneratedKeys="true"
             keyProperty="orderDetailId">
         INSERT INTO order_details (

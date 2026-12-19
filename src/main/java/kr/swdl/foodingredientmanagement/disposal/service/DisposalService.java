@@ -25,7 +25,7 @@ import kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO;
 import kr.swdl.foodingredientmanagement.disposal.vo.HQDisposalListVO;
 import kr.swdl.foodingredientmanagement.disposal.vo.StoreDisposalListVO;
 import kr.swdl.foodingredientmanagement.ingredient.vo.IngredientVO;
-import kr.swdl.foodingredientmanagement.order.vo.OrderDetailVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO;
 import kr.swdl.foodingredientmanagement.disposal.service.ImageHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -53,7 +53,7 @@ public class DisposalService {
             status = "요청";
         }
         // 특정 재고 아이디
-        OrderDetailVO orderDetailVO = inventoryRepository.findById(orderDetailId);
+        InventoryVO orderDetailVO = inventoryRepository.getById(orderDetailId);
         if (null == orderDetailVO) {
             throw new NotFoundException(ErrorDomain.ORDER_DETAIL);
         }

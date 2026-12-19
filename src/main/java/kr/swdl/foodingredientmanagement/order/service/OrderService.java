@@ -12,7 +12,7 @@ import kr.swdl.foodingredientmanagement.order.repository.OrderDetailsRepository;
 import kr.swdl.foodingredientmanagement.order.repository.OrderRepository;
 import kr.swdl.foodingredientmanagement.order.vo.OrderDetailDateUpdateVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderDetailListVO;
-import kr.swdl.foodingredientmanagement.order.vo.OrderDetailVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderInfoVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderIngredientVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderProgressVO;
@@ -106,7 +106,7 @@ public class OrderService {
         for (OrderDetailRequestDTO detail : detailList) {
 
             // DTO → VO 변환
-            OrderDetailVO detailVO = OrderDetailVO.builder()
+            InventoryVO detailVO = InventoryVO.builder()
                     .ingredientId(detail.getIngredientId())
                     .orderQuantity(detail.getOrderQuantity())
                     .supplyPrice(detail.getSupplyPrice())

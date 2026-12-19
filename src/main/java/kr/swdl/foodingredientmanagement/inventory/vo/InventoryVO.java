@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.order.vo;
+package kr.swdl.foodingredientmanagement.inventory.vo;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -11,7 +11,7 @@ import java.time.LocalDateTime;
 @Builder
 @AllArgsConstructor
 @NoArgsConstructor
-public class OrderDetailVO {
+public class InventoryVO {
 
     private Long orderDetailId;
 

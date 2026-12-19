@@ -4,7 +4,6 @@ import kr.swdl.foodingredientmanagement.order.repository.OrderDetailsRepository;
 import kr.swdl.foodingredientmanagement.order.repository.OrderRepository;
 import kr.swdl.foodingredientmanagement.order.dto.OrderStatusCountDTO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderDetailDateUpdateVO;
-import kr.swdl.foodingredientmanagement.order.vo.OrderDetailVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderInfoVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderListVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderProgressVO;

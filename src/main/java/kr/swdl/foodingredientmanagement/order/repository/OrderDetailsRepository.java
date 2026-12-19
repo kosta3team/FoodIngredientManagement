@@ -3,7 +3,7 @@ package kr.swdl.foodingredientmanagement.order.repository;
 import kr.swdl.foodingredientmanagement.order.dto.OrderStatusCountDTO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderDetailDateUpdateVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderDetailListVO;
-import kr.swdl.foodingredientmanagement.order.vo.OrderDetailVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderInfoVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderStatusVO;
 import org.apache.ibatis.annotations.Mapper;
@@ -14,7 +14,7 @@ import java.util.Map;
 
 @Mapper
 public interface OrderDetailsRepository {
-    int addOrderDetail(OrderDetailVO detailVO);
+    int addOrderDetail(InventoryVO detailVO);
 
     OrderStatusCountDTO countOrderStatus();
 

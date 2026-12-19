@@ -17,7 +17,7 @@ import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
 import kr.swdl.foodingredientmanagement.disposal.entity.DisposalAppInfos;
 import kr.swdl.foodingredientmanagement.user.entity.Users;
 import kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO;
-import kr.swdl.foodingredientmanagement.order.vo.OrderDetailVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -77,7 +77,7 @@ public class DisposalServiceTest {
             status = "대기";
         }
         // 특정 재고 아이디
-        OrderDetailVO orderDetailVO = inventoryRepository.findById(orderDetailId);
+        InventoryVO orderDetailVO = inventoryRepository.getById(orderDetailId);
         if (null == orderDetailVO) Assertions.fail();
         log.info("Disposal inventory dump : {}", orderDetailVO);
 
@@ -100,7 +100,7 @@ public class DisposalServiceTest {
         disposalsRepository.addDisposal(disposalVO);
 
         inventoryRepository.updateCurrentQuantityById(orderDetailId, 0);
-        orderDetailVO = inventoryRepository.findById(orderDetailId);
+        orderDetailVO = inventoryRepository.getById(orderDetailId);
         log.info("Disposal inventory dump : {}", orderDetailVO);
 
         log.info("Created disposal dump : {}", disposalsRepository.getDisposalById(disposalVO.getDisposalId()));
