@@ -77,11 +77,11 @@ public class DisposalServiceTest {
             status = "대기";
         }
         // 특정 재고 아이디
-        InventoryVO orderDetailVO = inventoryRepository.getById(orderDetailId);
-        if (null == orderDetailVO) Assertions.fail();
-        log.info("Disposal inventory dump : {}", orderDetailVO);
+        InventoryVO inventoryVO = inventoryRepository.getById(orderDetailId);
+        if (null == inventoryVO) Assertions.fail();
+        log.info("Disposal inventory dump : {}", inventoryVO);
 
-        IngredientDetailDTO ingredientDTO = ingredientRepository.findIngredientDetail(orderDetailVO.getIngredientId());
+        IngredientDetailDTO ingredientDTO = ingredientRepository.findIngredientDetail(inventoryVO.getIngredientId());
         if (null == ingredientDTO) Assertions.fail();
 
         DisposalVO disposalVO = DisposalVO.builder()
@@ -93,15 +93,15 @@ public class DisposalServiceTest {
                 .disposalType(dto.getDisposalType())
                 .disposalReason(dto.getDisposalReason())
                 .disposalDetailReason(dto.getDisposalDetailReason())
-                .disposalQuantity(orderDetailVO.getCurrentQuantity())
+                .disposalQuantity(inventoryVO.getCurrentQuantity())
                 .disposalPrice(ingredientDTO.getSupplyPrice() * dto.getDisposalQuantity())
                 .orderDetailId(orderDetailId)
                 .build();
         disposalRepository.addDisposal(disposalVO);
 
         inventoryRepository.updateCurrentQuantityById(orderDetailId, 0);
-        orderDetailVO = inventoryRepository.getById(orderDetailId);
-        log.info("Disposal inventory dump : {}", orderDetailVO);
+        inventoryVO = inventoryRepository.getById(orderDetailId);
+        log.info("Disposal inventory dump : {}", inventoryVO);
 
         log.info("Created disposal dump : {}", disposalRepository.getDisposalById(disposalVO.getDisposalId()));
 

@@ -2,21 +2,11 @@ package kr.swdl.foodingredientmanagement.inventory.service;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import kr.swdl.foodingredientmanagement.inventory.dto.HQInventorySearchRequestDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventorySearchRequestDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.HQInventoryDetailResponseDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.HQInventoryListResponseDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.HQInventoryUsageResponseDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryDetailResponseDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryListResponseDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryUsageResponseDTO;
-import kr.swdl.foodingredientmanagement.disposal.service.DisposalService;
-import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.InventoryBatchResponseDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.InventoryDisposalRequestDTO;
-import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
-import kr.swdl.foodingredientmanagement.disposalcategory.repository.DisposalCategoryRepository;
-import kr.swdl.foodingredientmanagement.inventory.vo.InventoryBatchVO;
+import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
+import kr.swdl.foodingredientmanagement.exception.NotFoundException;
+import kr.swdl.foodingredientmanagement.exception.UpdateFailedException;
+import kr.swdl.foodingredientmanagement.inventory.dto.*;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryOrderVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryUsageListVO;
@@ -31,8 +21,6 @@ import java.util.List;
 @RequiredArgsConstructor
 public class InventoryService {
     private final InventoryRepository inventoryRepository;
-    private final DisposalCategoryRepository disposalCategoryRepository;
-    private final DisposalService disposalService;
 
     // 본사 전체 재고 목록 조회
     public List<InventoryListVO> getInventoryList() {
@@ -218,64 +206,6 @@ public class InventoryService {
                 .build();
     }
 
-
-    // 폐기유형 목록
-    public List<String> getDisposalTypeList() {
-        return disposalCategoryRepository.getDisposalTypes();
-    }
-
-    // 폐기유형별 사유 목록
-    public List<String> getDisposalReasonList(String disposalType) {
-        return disposalCategoryRepository.getDisposalReasonsByDisposalType(disposalType);
-    }
-
-
-
-
-    public void addStoreDisposal(UserDTO user, InventoryDisposalRequestDTO request) {
-        if (!"STORE".equals(user.getRole()) || user.getStoreId() == null) {
-            throw new IllegalArgumentException("직영점 직원만 폐기 요청할 수 있습니다.");
-        }
-        addDisposal(user.getStoreId(), user.getUserId(), request);
-    }
-
-    public void addHqDisposal(UserDTO user, InventoryDisposalRequestDTO request) {
-        if (!user.getRole().startsWith("HQ")) {
-            throw new IllegalArgumentException("본사 직원만 폐기 등록할 수 있습니다.");
-        }
-        if (request.getStoreId() == null) {
-            throw new IllegalArgumentException("직영점 정보가 없습니다.");
-        }
-        addDisposal(request.getStoreId(), user.getUserId(), request);
-    }
-
-    private void addDisposal(Long storeId, Long reqUserId, InventoryDisposalRequestDTO request) {
-        InventoryBatchVO batch = inventoryRepository.getInventoryBatchList(storeId, request.getIngredientId()).stream()
-                .filter(b -> b.getOrderDetailId().equals(request.getOrderDetailId()))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("폐기할 수 없는 입고 건입니다."));
-
-        String detail = null;
-        if ("직접 입력".equals(request.getDisposalReason())) {
-            detail = request.getDisposalDetailReason() == null ? "" : request.getDisposalDetailReason().trim();
-            if (detail.isEmpty()) {
-                throw new IllegalArgumentException("직접 입력한 폐기 사유를 입력해주세요.");
-            }
-        }
-
-        DisposalDTO disposal = DisposalDTO.builder()
-                .reqUserId(reqUserId)
-                .disposalUnit("통폐기")
-                .disposalQuantity(batch.getCurrentQuantity())
-                .processingMethod(request.getProcessingMethod())
-                .disposalType(request.getDisposalType())
-                .disposalReason(request.getDisposalReason())
-                .disposalDetailReason(detail)
-                .build();
-
-        disposalService.addDisposal(request.getOrderDetailId(), disposal);
-    }
-
     public List<InventoryBatchResponseDTO> getInventoryBatchList(Long storeId, Long ingredientId) {
         return inventoryRepository.getInventoryBatchList(storeId, ingredientId).stream()
                 .map(vo -> InventoryBatchResponseDTO.builder()
@@ -291,4 +221,20 @@ public class InventoryService {
                 .toList();
     }
 
+    public InventoryDTO getInventoryById(Long orderDetailId) {
+        InventoryVO inventoryVO = inventoryRepository.getById(orderDetailId);
+        if (null == inventoryVO) {
+            throw new NotFoundException(ErrorDomain.ORDER_DETAIL);
+        }
+        return InventoryDTO.builder()
+                .orderDetailId(orderDetailId)
+                .supplyPrice(inventoryVO.getSupplyPrice())
+                .currentQuantity(inventoryVO.getCurrentQuantity()).build();
+    }
+
+    public void updateQuantity(Long orderDetailId, int quantity) {
+        if (0 == inventoryRepository.updateCurrentQuantityById(orderDetailId, quantity)) {
+            throw new UpdateFailedException(ErrorDomain.INVENTORY);
+        }
+    }
 }

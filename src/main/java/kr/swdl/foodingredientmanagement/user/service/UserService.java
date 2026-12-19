@@ -1,5 +1,7 @@
 package kr.swdl.foodingredientmanagement.user.service;
 
+import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
+import kr.swdl.foodingredientmanagement.exception.NotFoundException;
 import kr.swdl.foodingredientmanagement.user.dto.UserJoinRequestDTO;
 import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
 import kr.swdl.foodingredientmanagement.user.entity.Users;
@@ -33,5 +35,9 @@ public class UserService {
 
         // DB 저장
         userRepository.save(user);
+    }
+
+    public String getRole(Long userId) {
+        return userRepository.findById(userId).orElseThrow(() -> new NotFoundException(ErrorDomain.USER)).getRole();
     }
 }

@@ -6,7 +6,7 @@ public enum ErrorDomain {
     DISPOSAL,
     INGREDIENT_CATEGORY,
     INGREDIENT,
-    INVENTORY_USAGE,
+    INVENTORY,
     ORDER_DETAIL,
     ORDER,
     STORE,

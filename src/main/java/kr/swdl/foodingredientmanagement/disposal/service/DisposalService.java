@@ -11,22 +11,20 @@ import kr.swdl.foodingredientmanagement.disposal.dto.HQDisposalSummaryDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.HqDisposalSerachFilterDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalListDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalSerachFilterDTO;
+import kr.swdl.foodingredientmanagement.disposalappinfo.service.DisposalAppInfoService;
 import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
 import kr.swdl.foodingredientmanagement.exception.NotFoundException;
 import kr.swdl.foodingredientmanagement.exception.UpdateFailedException;
-import kr.swdl.foodingredientmanagement.disposalappinfo.repository.DisposalAppInfosRepository;
-import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
-import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
-import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
-import kr.swdl.foodingredientmanagement.disposalappinfo.entity.DisposalAppInfos;
-import kr.swdl.foodingredientmanagement.user.entity.Users;
+import kr.swdl.foodingredientmanagement.inventory.dto.InventoryBatchResponseDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.InventoryDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.InventoryDisposalRequestDTO;
+import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
 import kr.swdl.foodingredientmanagement.disposal.vo.DisposalDetailVO;
 import kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO;
 import kr.swdl.foodingredientmanagement.disposal.vo.HQDisposalListVO;
 import kr.swdl.foodingredientmanagement.disposal.vo.StoreDisposalListVO;
-import kr.swdl.foodingredientmanagement.ingredient.vo.IngredientVO;
-import kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO;
-import kr.swdl.foodingredientmanagement.disposal.service.ImageHandler;
+import kr.swdl.foodingredientmanagement.user.service.UserService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,31 +35,20 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class DisposalService {
-    private final UserRepository jPAUserRepository;
-    private final DisposalAppInfosRepository disposalAppInfosRepository;
     private final DisposalRepository disposalRepository;
-    private final InventoryRepository inventoryRepository;
-    private final IngredientRepository ingredientRepository;
+    private final DisposalAppInfoService disposalAppInfoService;
+    private final UserService userService;
+    private final InventoryService inventoryService;
     private final ImageHandler imageHandler;
 
     @Transactional
     public boolean addDisposal(Long orderDetailId, DisposalDTO disposalDTO) {
-        Users reqUser = jPAUserRepository
-                .findById(disposalDTO.getReqUserId()).orElseThrow();
         String status = "승인";
-        if (!reqUser.getRole().equals("HQ")) {
+        if (!userService.getRole(disposalDTO.getReqUserId()).equals("HQ")) {
             status = "요청";
         }
-        // 특정 재고 아이디
-        InventoryVO orderDetailVO = inventoryRepository.getById(orderDetailId);
-        if (null == orderDetailVO) {
-            throw new NotFoundException(ErrorDomain.ORDER_DETAIL);
-        }
 
-        IngredientVO ingredientVO = ingredientRepository.findIngredientById(orderDetailVO.getIngredientId());
-        if (null == ingredientVO) {
-            throw new NotFoundException(ErrorDomain.INGREDIENT);
-        }
+        InventoryDTO inventoryInfo = inventoryService.getInventoryById(orderDetailId);
         DisposalVO disposalVO = DisposalVO.builder()
                 .disposalUnit(disposalDTO.getDisposalUnit())
                 .disposalReqAt(LocalDateTime.now())
@@ -71,20 +58,64 @@ public class DisposalService {
                 .disposalType(disposalDTO.getDisposalType())
                 .disposalReason(disposalDTO.getDisposalReason())
                 .disposalDetailReason(disposalDTO.getDisposalDetailReason())
-                .disposalQuantity(orderDetailVO.getCurrentQuantity())
-                .disposalPrice(ingredientVO.getSupplyPrice() * disposalDTO.getDisposalQuantity())
+                .disposalQuantity(disposalDTO.getDisposalQuantity())
+                .disposalPrice(inventoryInfo.getSupplyPrice() * disposalDTO.getDisposalQuantity())
                 .orderDetailId(orderDetailId)
                 .build();
 
         disposalRepository.addDisposal(disposalVO);
-        inventoryRepository.updateCurrentQuantityById(orderDetailId, 0);
+        inventoryService.updateQuantity(orderDetailId, inventoryInfo.getCurrentQuantity() - disposalDTO.getDisposalQuantity());
 
         if (status.equals("승인") && null != disposalVO.getDisposalId()) {
-            disposalAppInfosRepository.save(DisposalAppInfos.builder()
-                    .appUserId(disposalVO.getReqUserId())
-                    .disposalId(disposalVO.getDisposalId()).build());
+            disposalAppInfoService.addDisposalAppInfo(disposalVO.getReqUserId(), disposalVO.getDisposalId());
         }
         return true;
+    }
+
+    @Transactional
+    public void addStoreDisposal(UserDTO user, InventoryDisposalRequestDTO request) {
+        if (!"STORE".equals(user.getRole()) || user.getStoreId() == null) {
+            throw new IllegalArgumentException("직영점 직원만 폐기 요청할 수 있습니다.");
+        }
+        addDisposal(user.getStoreId(), user.getUserId(), request);
+    }
+
+    @Transactional
+    public void addHqDisposal(UserDTO user, InventoryDisposalRequestDTO request) {
+        if (!user.getRole().startsWith("HQ")) {
+            throw new IllegalArgumentException("본사 직원만 폐기 등록할 수 있습니다.");
+        }
+        if (request.getStoreId() == null) {
+            throw new IllegalArgumentException("직영점 정보가 없습니다.");
+        }
+        addDisposal(request.getStoreId(), user.getUserId(), request);
+    }
+
+    private void addDisposal(Long storeId, Long reqUserId, InventoryDisposalRequestDTO request) {
+        InventoryBatchResponseDTO batch = inventoryService.getInventoryBatchList(storeId, request.getIngredientId()).stream()
+                .filter(b -> b.getOrderDetailId().equals(request.getOrderDetailId()))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("폐기할 수 없는 입고 건입니다."));
+
+        String detail = null;
+        if ("직접 입력".equals(request.getDisposalReason())) {
+            detail = request.getDisposalDetailReason() == null ? "" : request.getDisposalDetailReason().trim();
+            if (detail.isEmpty()) {
+                throw new IllegalArgumentException("직접 입력한 폐기 사유를 입력해주세요.");
+            }
+        }
+
+        DisposalDTO disposal = DisposalDTO.builder()
+                .reqUserId(reqUserId)
+                .disposalUnit("통폐기")
+                .disposalQuantity(batch.getCurrentQuantity())
+                .processingMethod(request.getProcessingMethod())
+                .disposalType(request.getDisposalType())
+                .disposalReason(request.getDisposalReason())
+                .disposalDetailReason(detail)
+                .build();
+
+        addDisposal(request.getOrderDetailId(), disposal);
     }
 
     public boolean updateDisposal(Long disposalId, DisposalDTO disposalDTO) {
@@ -97,7 +128,6 @@ public class DisposalService {
 
     @Transactional
     public void approveDisposal(Long appUserId, Long disposalId, DisposalDTO disposalDTO) {
-        // TODO : controller에서 appUserId의 롤 체크 이후, 관리자가 아니면 접근을 막는게 추가되어야 한다.
         int updated = disposalRepository.approveDisposal(DisposalVO.builder()
                 .disposalId(disposalId)
                 .disposalAppAt(LocalDateTime.now())
@@ -108,25 +138,18 @@ public class DisposalService {
             throw new IllegalStateException("이미 처리되었거나 존재하지 않는 폐기 요청입니다.");
         }
         if ("승인".equals(disposalDTO.getDisposalStatus())) {
-            disposalAppInfosRepository.save(DisposalAppInfos.builder()
-                    .appUserId(appUserId)
-                    .disposalId(disposalId)
-                    .build());
+            disposalAppInfoService.addDisposalAppInfo(appUserId,disposalId);
         }
     }
 
     @Transactional
     public void deleteDisposal(Long disposalId) {
-
-        DisposalVO disposalById = disposalRepository.getDisposalById(disposalId);
-        if (null == disposalById) {
+        DisposalVO disposalVO = disposalRepository.getDisposalById(disposalId);
+        if (null == disposalVO) {
             throw new NotFoundException(ErrorDomain.DISPOSAL);
         }
-
-        if (0 == inventoryRepository.updateCurrentQuantityById(disposalById.getOrderDetailId(), disposalById.getDisposalQuantity())) {
-            throw new NotFoundException(ErrorDomain.ORDER_DETAIL);
-        }
-
+        InventoryDTO inventoryInfo = inventoryService.getInventoryById(disposalVO.getOrderDetailId());
+        inventoryService.updateQuantity(disposalVO.getOrderDetailId(), inventoryInfo.getCurrentQuantity() + disposalVO.getDisposalQuantity());
         disposalRepository.deleteDisposalById(disposalId);
     }
 
@@ -164,12 +187,11 @@ public class DisposalService {
 
     @Transactional
     public void updateDisposalAppInfo(Long storeUserId, Long disposalId, DisposalAppInfoDTO disposalAppInfoDTO) {
-        DisposalAppInfos disposalAppInfo = disposalAppInfosRepository.findByDisposalId(disposalId).orElseThrow(() ->
-                new NotFoundException(ErrorDomain.DISPOSAL_APP_INFO)
-        );
-        disposalAppInfo.setCheckUserId(storeUserId);
-        disposalAppInfo.setCheckAt(LocalDateTime.now());
-        disposalAppInfo.setDisposalImg(imageHandler.saveImage(disposalAppInfoDTO.getDisposalImg()));
+        disposalAppInfoService.updateDisposalAppInfo(
+                disposalId,
+                storeUserId,
+                LocalDateTime.now(),
+                imageHandler.saveImage(disposalAppInfoDTO.getDisposalImg()));
         if (1 != disposalRepository.updateDisposalStatusToCompleted(disposalId)) {
             throw new UpdateFailedException(ErrorDomain.DISPOSAL);
         }
@@ -204,8 +226,6 @@ public class DisposalService {
                 .disposalStatus(vo.getDisposalStatus())
                 .checkAt(vo.getCheckAt()).build();
     }
-
-
 
     private StoreDisposalListDTO toStoreDisposalListDTO(StoreDisposalListVO vo) {
         return StoreDisposalListDTO.builder()
