@@ -1,6 +1,6 @@
 package kr.swdl.foodingredientmanagement.repository;
 
-import kr.swdl.foodingredientmanagement.disposal.repository.DisposalsRepository;
+import kr.swdl.foodingredientmanagement.disposal.repository.DisposalRepository;
 import kr.swdl.foodingredientmanagement.disposal.vo.DisposalDetailVO;
 import kr.swdl.foodingredientmanagement.disposal.vo.HQDisposalListVO;
 import kr.swdl.foodingredientmanagement.disposal.dto.HqDisposalSerachFilterDTO;
@@ -20,21 +20,21 @@ import java.util.List;
 @SpringBootTest
 @Slf4j
 
-public class DisposalsRepositoryTest {
+public class DisposalRepositoryTest {
 
     @Autowired
-    private DisposalsRepository disposalsRepository;
+    private DisposalRepository disposalRepository;
 
     @Test
     public void 특정_폐기_조회() {
-        DisposalVO disposalVO = disposalsRepository.getDisposalById(2L);
+        DisposalVO disposalVO = disposalRepository.getDisposalById(2L);
         log.info("{}", disposalVO);
     }
 
     @Test
     @Transactional
     public void 본사_폐기_등록_성공() {
-        int beforeSize = disposalsRepository.getDisposals().size();
+        int beforeSize = disposalRepository.getDisposals().size();
         DisposalVO disposalVO = DisposalVO.builder()
                 .disposalUnit("통폐기")
                 .disposalReqAt(LocalDateTime.now())
@@ -47,25 +47,25 @@ public class DisposalsRepositoryTest {
                 .disposalPrice(99999)
                 .orderDetailId(Long.valueOf(1))
                 .build();
-        Assertions.assertEquals(disposalsRepository.addDisposal(disposalVO), 1);
-        Assertions.assertEquals(disposalsRepository.getDisposals().size(), beforeSize + 1);
+        Assertions.assertEquals(disposalRepository.addDisposal(disposalVO), 1);
+        Assertions.assertEquals(disposalRepository.getDisposals().size(), beforeSize + 1);
         log.info("{}",disposalVO.getDisposalId());
-        log.info("{}", disposalsRepository.getDisposalById(disposalVO.getDisposalId()));
+        log.info("{}", disposalRepository.getDisposalById(disposalVO.getDisposalId()));
     }
 
     @Test
     @Transactional
     public void 본사_폐기_등록_실패_누락데이터() {
-        int beforeSize = disposalsRepository.getDisposals().size();
+        int beforeSize = disposalRepository.getDisposals().size();
         DisposalVO disposalVO = DisposalVO.builder().build();
 //        Assertions.assertEquals(mbDisposalsRepository.insertDisposal(disposalVO), 0); SQLIntegrityConstraintViolationException
-        Assertions.assertEquals(disposalsRepository.getDisposals().size(), beforeSize);
+        Assertions.assertEquals(disposalRepository.getDisposals().size(), beforeSize);
     }
 
     @Test
     @Transactional
     public void 직영점_폐기_등록() {
-        int beforeSize = disposalsRepository.getDisposals().size();
+        int beforeSize = disposalRepository.getDisposals().size();
         DisposalVO disposalVO = DisposalVO.builder()
                 .disposalUnit("통폐기")
                 .disposalReqAt(LocalDateTime.now())
@@ -80,33 +80,33 @@ public class DisposalsRepositoryTest {
                 .disposalPrice(7980)
                 .orderDetailId(Long.valueOf(1))
                 .build();
-        Assertions.assertEquals(disposalsRepository.addDisposal(disposalVO), 1);
-        Assertions.assertEquals(disposalsRepository.getDisposals().size(), beforeSize + 1);
+        Assertions.assertEquals(disposalRepository.addDisposal(disposalVO), 1);
+        Assertions.assertEquals(disposalRepository.getDisposals().size(), beforeSize + 1);
     }
 
     @Test
     @Transactional
     public void 폐기_수정_실패() {
         Long disposalId = 1L;
-        DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO disposalVO = disposalRepository.getDisposalById(disposalId);
         Assertions.assertNotNull(disposalVO);
-        log.info("{}", disposalsRepository.getDisposalById(disposalId));
-        Assertions.assertEquals(disposalsRepository.updateDisposal(DisposalVO.builder()
+        log.info("{}", disposalRepository.getDisposalById(disposalId));
+        Assertions.assertEquals(disposalRepository.updateDisposal(DisposalVO.builder()
                 .disposalId(disposalId)
                 .disposalType("식재료규칙2")
                 .disposalReason("12341234")
                 .disposalDetailReason("@@@@@").build()), 0);
-        log.info("{}", disposalsRepository.getDisposalById(disposalId));
+        log.info("{}", disposalRepository.getDisposalById(disposalId));
     }
 
     @Test
     @Transactional
     public void 폐기_삭제_성공() {
         Long disposalId = 5L;
-        DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO disposalVO = disposalRepository.getDisposalById(disposalId);
         log.info("{}", disposalVO);
-        disposalsRepository.deleteDisposalById(disposalId);
-        Assertions.assertNull(disposalsRepository.getDisposalById(disposalId));
+        disposalRepository.deleteDisposalById(disposalId);
+        Assertions.assertNull(disposalRepository.getDisposalById(disposalId));
         log.info("{}", disposalVO);
     }
 
@@ -114,10 +114,10 @@ public class DisposalsRepositoryTest {
     @Transactional
     public void 폐기_삭제_실패_거절상태폐기() {
         Long disposalId = 4L;
-        DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO disposalVO = disposalRepository.getDisposalById(disposalId);
         log.info("{}", disposalVO);
-        disposalsRepository.deleteDisposalById(disposalId);
-        Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
+        disposalRepository.deleteDisposalById(disposalId);
+        Assertions.assertNotNull(disposalRepository.getDisposalById(disposalId));
         log.info("{}", disposalVO);
     }
 
@@ -137,7 +137,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod(null)
                 .userId(2L)
                 .sortType(null).build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         log.info("{}", disposals.size());
         Assertions.assertTrue(disposals.size() >= 0);
     }
@@ -154,7 +154,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod(null)
                 .userId(2L)
                 .sortType("asc").build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         Assertions.assertTrue(disposals.size() >= 0);
     }
 
@@ -170,7 +170,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod(null)
                 .userId(2L)
                 .sortType("desc").build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         Assertions.assertTrue(disposals.size() >= 0);
     }
 
@@ -186,7 +186,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod(null)
                 .userId(2L)
                 .sortType(null).build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         Assertions.assertTrue(disposals.size() >= 0);
     }
 
@@ -202,7 +202,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod(null)
                 .userId(2L)
                 .sortType(null).build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         Assertions.assertTrue(disposals.size() >= 0);
     }
 
@@ -218,7 +218,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod(null)
                 .userId(2L)
                 .sortType(null).build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         Assertions.assertTrue(disposals.size() >= 0);
     }
 
@@ -234,7 +234,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod(null)
                 .userId(2L)
                 .sortType(null).build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         log.info("{}", disposals.size());
         Assertions.assertTrue(disposals.size() >= 0);
     }
@@ -251,7 +251,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod(null)
                 .userId(2L)
                 .sortType(null).build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         Assertions.assertTrue(disposals.size() >= 0);
     }
 
@@ -267,7 +267,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod("정기폐기")
                 .userId(2L)
                 .sortType(null).build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         Assertions.assertTrue(disposals.size() >= 0);
     }
 
@@ -285,26 +285,26 @@ public class DisposalsRepositoryTest {
                 .processingMethod("정기폐기")
                 .userId(2L)
                 .sortType("desc").build();
-        List<HQDisposalListVO> disposals = disposalsRepository.getHqDisposals(filterDTO);
+        List<HQDisposalListVO> disposals = disposalRepository.getHqDisposals(filterDTO);
         Assertions.assertTrue(disposals.size() >= 0);
     }
 
     @Test
     @Transactional
     public void 금일_폐기_건수() {
-        log.info("dump : {}", disposalsRepository.getCountByTodayDisposed());
+        log.info("dump : {}", disposalRepository.getCountByTodayDisposed());
     }
 
     @Test
     @Transactional
     public void 금일_폐기_금액() {
-        log.info("dump : {}",disposalsRepository.getSumByTodayDisposedPrice());
+        log.info("dump : {}", disposalRepository.getSumByTodayDisposedPrice());
     }
 
     @Test
     @Transactional
     public void 금일_폐기확인필요_개수() {
-        log.info("dump : {}",disposalsRepository.getCountNeedToConfirmByStoreId(3L));
+        log.info("dump : {}", disposalRepository.getCountNeedToConfirmByStoreId(3L));
     }
 
     @Test
@@ -317,7 +317,7 @@ public class DisposalsRepositoryTest {
                 .processingMethod(null)
                 .storeId(1L)
                 .sortType(null).build();
-        List<StoreDisposalListVO> disposals = disposalsRepository.getStoreDisposals(filterDTO);
+        List<StoreDisposalListVO> disposals = disposalRepository.getStoreDisposals(filterDTO);
         log.info("dump : {}",disposals);
         Assertions.assertTrue(disposals.size() >= 0);
     }
@@ -328,7 +328,7 @@ public class DisposalsRepositoryTest {
         Long disposalId = 61L;
 
         DisposalDetailVO vo =
-                disposalsRepository
+                disposalRepository
                         .getDisposalDetailByDisposalId(disposalId);
 
         Assertions.assertNotNull(vo);

@@ -1,7 +1,7 @@
 package kr.swdl.foodingredientmanagement.service;
 
 import com.github.pagehelper.PageInfo;
-import kr.swdl.foodingredientmanagement.disposal.repository.DisposalsRepository;
+import kr.swdl.foodingredientmanagement.disposal.repository.DisposalRepository;
 import kr.swdl.foodingredientmanagement.disposal.service.DisposalService;
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDetailDTO;
@@ -44,7 +44,7 @@ public class DisposalServiceTest {
     @Autowired
     private IngredientRepository ingredientRepository;
     @Autowired
-    private DisposalsRepository disposalsRepository;
+    private DisposalRepository disposalRepository;
     @Autowired
     private DisposalAppInfosRepository disposalAppInfosRepository;
     @Autowired
@@ -97,13 +97,13 @@ public class DisposalServiceTest {
                 .disposalPrice(ingredientDTO.getSupplyPrice() * dto.getDisposalQuantity())
                 .orderDetailId(orderDetailId)
                 .build();
-        disposalsRepository.addDisposal(disposalVO);
+        disposalRepository.addDisposal(disposalVO);
 
         inventoryRepository.updateCurrentQuantityById(orderDetailId, 0);
         orderDetailVO = inventoryRepository.getById(orderDetailId);
         log.info("Disposal inventory dump : {}", orderDetailVO);
 
-        log.info("Created disposal dump : {}", disposalsRepository.getDisposalById(disposalVO.getDisposalId()));
+        log.info("Created disposal dump : {}", disposalRepository.getDisposalById(disposalVO.getDisposalId()));
 
         if (status.equals("승인") && null != disposalVO.getDisposalId()) {
             DisposalAppInfos createdDAI = disposalAppInfosRepository.save(DisposalAppInfos.builder()
@@ -122,7 +122,7 @@ public class DisposalServiceTest {
         Long disposalId = 5L; // 요청
 
 
-        DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO disposalVO = disposalRepository.getDisposalById(disposalId);
         Assertions.assertNotNull(disposalVO);
         log.info("before dump : {}", disposalVO);
 
@@ -131,13 +131,13 @@ public class DisposalServiceTest {
                 .disposalReason("식재료 규칙")
                 .disposalDetailReason("폐기하도록!!!").build();
 
-        Assertions.assertEquals(disposalsRepository.updateDisposal(DisposalVO.builder()
+        Assertions.assertEquals(disposalRepository.updateDisposal(DisposalVO.builder()
                 .disposalId(disposalId)
                 .disposalType(disposalDTO.getDisposalType())
                 .disposalReason(disposalDTO.getDisposalReason())
                 .disposalDetailReason(disposalDTO.getDisposalDetailReason()).build()), 1);
 
-        disposalVO = disposalsRepository.getDisposalById(disposalId);
+        disposalVO = disposalRepository.getDisposalById(disposalId);
         log.info("after dump : {}", disposalVO);
     }
 
@@ -173,7 +173,7 @@ public class DisposalServiceTest {
         Long disposalId = 5L;
 
         // 승인 전
-        DisposalVO before = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO before = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(before);
         Assertions.assertEquals("요청", before.getDisposalStatus());
@@ -190,7 +190,7 @@ public class DisposalServiceTest {
         disposalService.approveDisposal(appUserId, disposalId, disposalDTO);
 
         // 승인 후
-        DisposalVO after = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO after = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(after);
         Assertions.assertEquals("승인", after.getDisposalStatus());
@@ -216,7 +216,7 @@ public class DisposalServiceTest {
         Long disposalId = 5L;
 
         // 거절 전
-        DisposalVO before = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO before = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(before);
         Assertions.assertEquals("요청", before.getDisposalStatus());
@@ -233,7 +233,7 @@ public class DisposalServiceTest {
         disposalService.approveDisposal(appUserId, disposalId, disposalDTO);
 
         // 거절 후
-        DisposalVO after = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO after = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(after);
         Assertions.assertEquals("거절", after.getDisposalStatus());
@@ -259,7 +259,7 @@ public class DisposalServiceTest {
         Long disposalId = 5L;
 
         // 승인 전
-        DisposalVO before = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO before = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(before);
         Assertions.assertEquals("요청", before.getDisposalStatus());
@@ -276,7 +276,7 @@ public class DisposalServiceTest {
         disposalService.approveDisposal(appUserId, disposalId, disposalDTO);
 
         // 최초 승인 후
-        DisposalVO approved = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO approved = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(approved);
         Assertions.assertEquals("승인", approved.getDisposalStatus());
@@ -314,7 +314,7 @@ public class DisposalServiceTest {
         log.info("중복 승인 예외 : {}", exception.getMessage());
 
         // 중복 승인 시도 후
-        DisposalVO after = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO after = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(after);
         Assertions.assertEquals("승인", after.getDisposalStatus());
@@ -358,18 +358,18 @@ public class DisposalServiceTest {
     @Transactional
     public void 폐기_삭제_성공() {
         Long disposalId = 5L; // 요청상태 폐기
-        Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
+        Assertions.assertNotNull(disposalRepository.getDisposalById(disposalId));
         disposalService.deleteDisposal(disposalId);
-        Assertions.assertNull(disposalsRepository.getDisposalById(disposalId));
+        Assertions.assertNull(disposalRepository.getDisposalById(disposalId));
     }
 
     @Test
     @Transactional
     public void 폐기_삭제_실패_승인된폐기() {
         Long disposalId = 3L; // 승인된 폐기
-        Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
+        Assertions.assertNotNull(disposalRepository.getDisposalById(disposalId));
         disposalService.deleteDisposal(disposalId);
-        Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
+        Assertions.assertNotNull(disposalRepository.getDisposalById(disposalId));
     }
 
     @Test

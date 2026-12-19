@@ -2,7 +2,7 @@ package kr.swdl.foodingredientmanagement.disposal.service;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import kr.swdl.foodingredientmanagement.disposal.repository.DisposalsRepository;
+import kr.swdl.foodingredientmanagement.disposal.repository.DisposalRepository;
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalAppInfoDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDetailDTO;
@@ -39,7 +39,7 @@ import java.util.List;
 public class DisposalService {
     private final UserRepository jPAUserRepository;
     private final DisposalAppInfosRepository disposalAppInfosRepository;
-    private final DisposalsRepository disposalsRepository;
+    private final DisposalRepository disposalRepository;
     private final InventoryRepository inventoryRepository;
     private final IngredientRepository ingredientRepository;
     private final ImageHandler imageHandler;
@@ -76,7 +76,7 @@ public class DisposalService {
                 .orderDetailId(orderDetailId)
                 .build();
 
-        disposalsRepository.addDisposal(disposalVO);
+        disposalRepository.addDisposal(disposalVO);
         inventoryRepository.updateCurrentQuantityById(orderDetailId, 0);
 
         if (status.equals("승인") && null != disposalVO.getDisposalId()) {
@@ -88,7 +88,7 @@ public class DisposalService {
     }
 
     public boolean updateDisposal(Long disposalId, DisposalDTO disposalDTO) {
-        return 1 == disposalsRepository.updateDisposal(DisposalVO.builder()
+        return 1 == disposalRepository.updateDisposal(DisposalVO.builder()
                 .disposalId(disposalId)
                 .disposalType(disposalDTO.getDisposalType())
                 .disposalReason(disposalDTO.getDisposalReason())
@@ -98,7 +98,7 @@ public class DisposalService {
     @Transactional
     public void approveDisposal(Long appUserId, Long disposalId, DisposalDTO disposalDTO) {
         // TODO : controller에서 appUserId의 롤 체크 이후, 관리자가 아니면 접근을 막는게 추가되어야 한다.
-        int updated = disposalsRepository.approveDisposal(DisposalVO.builder()
+        int updated = disposalRepository.approveDisposal(DisposalVO.builder()
                 .disposalId(disposalId)
                 .disposalAppAt(LocalDateTime.now())
                 .disposalStatus(disposalDTO.getDisposalStatus())
@@ -118,7 +118,7 @@ public class DisposalService {
     @Transactional
     public void deleteDisposal(Long disposalId) {
 
-        DisposalVO disposalById = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO disposalById = disposalRepository.getDisposalById(disposalId);
         if (null == disposalById) {
             throw new NotFoundException(ErrorDomain.DISPOSAL);
         }
@@ -127,35 +127,35 @@ public class DisposalService {
             throw new NotFoundException(ErrorDomain.ORDER_DETAIL);
         }
 
-        disposalsRepository.deleteDisposalById(disposalId);
+        disposalRepository.deleteDisposalById(disposalId);
     }
 
     public PageInfo<HQDisposalListDTO> getHqDisposals(HqDisposalSerachFilterDTO filterDTO, Long userId, int page, int size) {
-        filterDTO.setStoreIds(disposalsRepository.getStoreIdsByHQId(userId));
+        filterDTO.setStoreIds(disposalRepository.getStoreIdsByHQId(userId));
         PageHelper.startPage(page, size);
-        return new PageInfo<>(disposalsRepository.getHqDisposals(filterDTO)).convert(this::toHqDisposalListDTO);
+        return new PageInfo<>(disposalRepository.getHqDisposals(filterDTO)).convert(this::toHqDisposalListDTO);
     }
 
     public PageInfo<StoreDisposalListDTO> getStoreDisposals(StoreDisposalSerachFilterDTO filterDTO, Long storeId, int page, int size) {
         filterDTO.setStoreId(storeId);
         PageHelper.startPage(page, size);
-        return new PageInfo<>(disposalsRepository.getStoreDisposals(filterDTO)).convert(this::toStoreDisposalListDTO);
+        return new PageInfo<>(disposalRepository.getStoreDisposals(filterDTO)).convert(this::toStoreDisposalListDTO);
     }
 
     public int countByTodayDisposed() {
-        return disposalsRepository.getCountByTodayDisposed();
+        return disposalRepository.getCountByTodayDisposed();
     }
 
     public int sumByTodayDisposedPrice() {
-        return disposalsRepository.getSumByTodayDisposedPrice();
+        return disposalRepository.getSumByTodayDisposedPrice();
     }
 
     public int countNeedToConfirmByStoreId(Long storeId) {
-        return disposalsRepository.getCountNeedToConfirmByStoreId(storeId);
+        return disposalRepository.getCountNeedToConfirmByStoreId(storeId);
     }
 
     public DisposalDetailDTO getDisposalDetailByDisposalId(Long disposalId) {
-        DisposalDetailVO vo = disposalsRepository.getDisposalDetailByDisposalId(disposalId);
+        DisposalDetailVO vo = disposalRepository.getDisposalDetailByDisposalId(disposalId);
         if (vo == null) {
             throw new NotFoundException(ErrorDomain.DISPOSAL);
         }
@@ -170,25 +170,25 @@ public class DisposalService {
         disposalAppInfo.setCheckUserId(storeUserId);
         disposalAppInfo.setCheckAt(LocalDateTime.now());
         disposalAppInfo.setDisposalImg(imageHandler.saveImage(disposalAppInfoDTO.getDisposalImg()));
-        if (1 != disposalsRepository.updateDisposalStatusToCompleted(disposalId)) {
+        if (1 != disposalRepository.updateDisposalStatusToCompleted(disposalId)) {
             throw new UpdateFailedException(ErrorDomain.DISPOSAL);
         }
     }
 
     public int getCountNeedToUpdateAppInfoByStoreId(Long storeId) {
-        return disposalsRepository.getCountNeedToUpdateAppInfoByStoreId(storeId);
+        return disposalRepository.getCountNeedToUpdateAppInfoByStoreId(storeId);
     }
 
     public HQDisposalSummaryDTO getHqDisposalSummary(Long userId) {
-        List<Long> storeIds = disposalsRepository.getStoreIdsByHQId(userId);
+        List<Long> storeIds = disposalRepository.getStoreIdsByHQId(userId);
         return HQDisposalSummaryDTO.builder()
-                .pendingDisposalCount(disposalsRepository.getCountPendingDisposalsByStoreIds(storeIds))
-                .todayDisposalCount(disposalsRepository.getCountByTodayDisposedByStoreIds(storeIds))
-                .todayDisposalPrice(disposalsRepository.getSumByTodayDisposedPriceByStoreIds(storeIds)).build();
+                .pendingDisposalCount(disposalRepository.getCountPendingDisposalsByStoreIds(storeIds))
+                .todayDisposalCount(disposalRepository.getCountByTodayDisposedByStoreIds(storeIds))
+                .todayDisposalPrice(disposalRepository.getSumByTodayDisposedPriceByStoreIds(storeIds)).build();
     }
 
     private DisposalVO getDisposalById(Long disposalId) {
-        return disposalsRepository.getDisposalById(disposalId);
+        return disposalRepository.getDisposalById(disposalId);
     }
 
     private HQDisposalListDTO toHqDisposalListDTO(HQDisposalListVO vo) {
