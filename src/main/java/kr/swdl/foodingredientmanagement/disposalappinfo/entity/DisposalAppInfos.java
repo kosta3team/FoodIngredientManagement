@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.disposal.entity;
+package kr.swdl.foodingredientmanagement.disposalappinfo.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;

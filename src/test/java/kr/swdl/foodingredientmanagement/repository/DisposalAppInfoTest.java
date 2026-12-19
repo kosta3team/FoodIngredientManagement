@@ -1,7 +1,7 @@
 package kr.swdl.foodingredientmanagement.repository;
 
-import kr.swdl.foodingredientmanagement.disposal.repository.DisposalAppInfosRepository;
-import kr.swdl.foodingredientmanagement.disposal.entity.DisposalAppInfos;
+import kr.swdl.foodingredientmanagement.disposalappinfo.repository.DisposalAppInfosRepository;
+import kr.swdl.foodingredientmanagement.disposalappinfo.entity.DisposalAppInfos;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

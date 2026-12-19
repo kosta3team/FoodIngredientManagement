@@ -14,11 +14,11 @@ import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalSerachFilterDT
 import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
 import kr.swdl.foodingredientmanagement.exception.NotFoundException;
 import kr.swdl.foodingredientmanagement.exception.UpdateFailedException;
-import kr.swdl.foodingredientmanagement.disposal.repository.DisposalAppInfosRepository;
+import kr.swdl.foodingredientmanagement.disposalappinfo.repository.DisposalAppInfosRepository;
 import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
 import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
 import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
-import kr.swdl.foodingredientmanagement.disposal.entity.DisposalAppInfos;
+import kr.swdl.foodingredientmanagement.disposalappinfo.entity.DisposalAppInfos;
 import kr.swdl.foodingredientmanagement.user.entity.Users;
 import kr.swdl.foodingredientmanagement.disposal.vo.DisposalDetailVO;
 import kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO;
