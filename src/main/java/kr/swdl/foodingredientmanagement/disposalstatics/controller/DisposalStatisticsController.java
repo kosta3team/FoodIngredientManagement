@@ -1,6 +1,6 @@
 package kr.swdl.foodingredientmanagement.disposalstatics.controller;
 
-import kr.swdl.foodingredientmanagement.controller.response.MainDashboardResponseDTO;
+import kr.swdl.foodingredientmanagement.disposalstatics.dto.MainDashboardResponseDTO;
 import kr.swdl.foodingredientmanagement.disposalstatics.dto.DisposalCostByIngredientDTO;
 import kr.swdl.foodingredientmanagement.disposalstatics.dto.IngredientDisposalRateToOrderByStoreDTO;
 import kr.swdl.foodingredientmanagement.disposalstatics.dto.MainDashboardDTO;

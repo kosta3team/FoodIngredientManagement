@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.controller.response;
+package kr.swdl.foodingredientmanagement.disposalstatics.dto;
 
 import kr.swdl.foodingredientmanagement.disposalstatics.dto.DailyDisposalTotalDTO;
 import kr.swdl.foodingredientmanagement.disposalstatics.dto.DailyDisposalTrendDTO;

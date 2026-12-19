@@ -1,6 +1,5 @@
-package kr.swdl.foodingredientmanagement.controller;
+package kr.swdl.foodingredientmanagement.exception;
 
-import kr.swdl.foodingredientmanagement.exception.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;

@@ -1,7 +1,7 @@
 package kr.swdl.foodingredientmanagement.disposal.controller;
 
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalAppInfoRequestDTO;
-import kr.swdl.foodingredientmanagement.controller.response.DisposalDetailResponseDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDetailResponseDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalAppInfoDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalApproveRequestDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDTO;
