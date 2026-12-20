@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import java.util.NoSuchElementException;
 
 @RestControllerAdvice
-public class RestControllerAdviceExceptionHandler {
+public class RestControllerExceptionHandler {
 
     @ExceptionHandler({
             BusinessException.class,
