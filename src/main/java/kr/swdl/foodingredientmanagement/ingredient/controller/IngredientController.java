@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.controller;
+package kr.swdl.foodingredientmanagement.ingredient.controller;
 
 import kr.swdl.foodingredientmanagement.dto.IngredientSearchRequestDTO;
 import kr.swdl.foodingredientmanagement.service.IngredientService;
