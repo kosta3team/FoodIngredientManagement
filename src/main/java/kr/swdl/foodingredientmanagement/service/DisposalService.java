@@ -6,6 +6,7 @@ import kr.swdl.foodingredientmanagement.dto.*;
 import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
 import kr.swdl.foodingredientmanagement.exception.NotFoundException;
 import kr.swdl.foodingredientmanagement.exception.UpdateFailedException;
+import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
 import kr.swdl.foodingredientmanagement.repository.*;
 import kr.swdl.foodingredientmanagement.repository.entitiy.DisposalAppInfos;
 import kr.swdl.foodingredientmanagement.repository.entitiy.Users;

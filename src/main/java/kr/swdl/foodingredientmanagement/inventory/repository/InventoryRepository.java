@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.repository;
+package kr.swdl.foodingredientmanagement.inventory.repository;
 
 import kr.swdl.foodingredientmanagement.repository.vo.*;
 import org.apache.ibatis.annotations.Mapper;
