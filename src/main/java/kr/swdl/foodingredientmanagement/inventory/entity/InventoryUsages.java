@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.repository.entitiy;
+package kr.swdl.foodingredientmanagement.inventory.entity;
 
 
 import jakarta.persistence.Entity;
