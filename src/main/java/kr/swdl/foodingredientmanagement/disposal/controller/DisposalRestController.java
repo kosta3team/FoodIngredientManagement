@@ -10,7 +10,6 @@ import kr.swdl.foodingredientmanagement.disposal.dto.HqDisposalSerachFilterDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalSerachFilterDTO;
 import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.security.util.AuthUser;
-import kr.swdl.foodingredientmanagement.disposalcategory.service.DisposalCategoryService;
 import kr.swdl.foodingredientmanagement.disposal.service.DisposalService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +21,6 @@ import org.springframework.web.bind.annotation.*;
 public class DisposalRestController {
 
     private final DisposalService disposalService;
-    private final DisposalCategoryService disposalCategoryService;
 
     @GetMapping("/hq/disposalList")
     public ResponseEntity<?> getHqDisposalList(
@@ -31,11 +29,6 @@ public class DisposalRestController {
             @RequestParam(defaultValue = "1") int page,
             @RequestParam(defaultValue = "5") int size) {
         return ResponseEntity.ok().body(disposalService.getHqDisposals(filter, userDTO.getUserId(), page, size));
-    }
-
-    @GetMapping("/disposalTypeList")
-    public ResponseEntity<?> getDisposalTypeList() {
-        return ResponseEntity.ok().body(disposalCategoryService.getDisposalTypes());
     }
 
     @PatchMapping("/hq/approve/{disposalId}")
