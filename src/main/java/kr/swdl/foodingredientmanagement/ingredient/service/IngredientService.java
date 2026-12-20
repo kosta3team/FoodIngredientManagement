@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.service;
+package kr.swdl.foodingredientmanagement.ingredient.service;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;

@@ -1,7 +1,7 @@
 package kr.swdl.foodingredientmanagement.ingredient.controller;
 
 import kr.swdl.foodingredientmanagement.dto.IngredientSearchRequestDTO;
-import kr.swdl.foodingredientmanagement.service.IngredientService;
+import kr.swdl.foodingredientmanagement.ingredient.service.IngredientService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
