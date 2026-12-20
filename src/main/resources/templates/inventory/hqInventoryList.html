@@ -238,11 +238,17 @@
                   </div>
                   <div class="col-md-3">
                     <label class="form-label fw-semibold">폐기수량</label>
-                    <input type="text" class="form-control" id="disQuantity" readonly>
+                    <div class="input-group">
+                      <input type="text" class="form-control" id="disQuantity" readonly>
+                      <span class="input-group-text d-none" id="disQuantityUnit">개</span>
+                    </div>
                   </div>
                   <div class="col-md-3">
-                    <label class="form-label fw-semibold">폐기단위</label>
-                    <input type="text" class="form-control" value="통폐기" readonly>
+                    <label for="disUnit" class="form-label fw-semibold">폐기단위</label>
+                    <select class="form-select" id="disUnit">
+                      <option value="통폐기">통폐기</option>
+                      <option value="부분폐기">부분폐기</option>
+                    </select>
                   </div>
                   <div class="col-md-3">
                     <label for="disMethod" class="form-label fw-semibold">처리방식</label>
