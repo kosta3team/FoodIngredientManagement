@@ -1,7 +1,8 @@
 package kr.swdl.foodingredientmanagement.ingredient.repository;
 
-import kr.swdl.foodingredientmanagement.dto.IngredientDetailDTO;
-import kr.swdl.foodingredientmanagement.dto.IngredientInsertDTO;
+
+import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientDetailDTO;
+import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientInsertDTO;
 import kr.swdl.foodingredientmanagement.ingredient.vo.IngredientListVO;
 import kr.swdl.foodingredientmanagement.ingredient.vo.IngredientVO;
 import org.apache.ibatis.annotations.Mapper;
@@ -27,7 +28,7 @@ public interface IngredientRepository {
     );
 
     // 2. 식재료 상세 조회 (본사)
-    IngredientDetailDTO  findIngredientDetail(@Param("ingredientId")Long ingredientId);
+    IngredientDetailDTO findIngredientDetail(@Param("ingredientId")Long ingredientId);
 
     // 3. 식재료 정보 등록 (본사)
     int addIngredientDetail(IngredientInsertDTO ingredientInsertDTO);

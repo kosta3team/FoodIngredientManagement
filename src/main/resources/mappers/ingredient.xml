@@ -31,7 +31,7 @@
     </select>
 
     <!--    // 2. 식재료 상세 정보-->
-    <select id="findIngredientDetail" resultType="kr.swdl.foodingredientmanagement.dto.IngredientDetailDTO">
+    <select id="findIngredientDetail" resultType="kr.swdl.foodingredientmanagement.ingredient.dto.IngredientDetailDTO">
         SELECT
         ingredient_id AS ingredientId,
         ingredient_name AS ingredientName,
@@ -55,7 +55,7 @@
 
 
     <!--    // 3. 식재료 정보 등록-->
-    <insert id="addIngredientDetail" parameterType="kr.swdl.foodingredientmanagement.dto.IngredientInsertDTO"
+    <insert id="addIngredientDetail" parameterType="kr.swdl.foodingredientmanagement.ingredient.dto.IngredientInsertDTO"
             useGeneratedKeys="true" keyProperty="ingredientId">
         INSERT INTO ingredients (
         ingredient_name,
