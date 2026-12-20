@@ -8,7 +8,7 @@ import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientCategory
 import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
 import kr.swdl.foodingredientmanagement.exception.CreateFailedException;
 import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
-import kr.swdl.foodingredientmanagement.repository.vo.IngredientListVO;
+import kr.swdl.foodingredientmanagement.ingredient.vo.IngredientListVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;

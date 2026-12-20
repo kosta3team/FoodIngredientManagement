@@ -5,7 +5,7 @@
 <mapper namespace="kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository">
 
 <!--    // 1. 식재료 목록 전체 조회-->
-    <select id="getIngredientList" resultType="kr.swdl.foodingredientmanagement.repository.vo.IngredientListVO">
+    <select id="getIngredientList" resultType="kr.swdl.foodingredientmanagement.ingredient.vo.IngredientListVO">
         SELECT
         ingredient_id     AS ingredientId,
         ingredient_name   AS ingredientName,
@@ -123,7 +123,7 @@
         </foreach>
     </delete>
 
-    <select id="findIngredientById" resultType="kr.swdl.foodingredientmanagement.repository.vo.IngredientVO">
+    <select id="findIngredientById" resultType="kr.swdl.foodingredientmanagement.ingredient.vo.IngredientVO">
         SELECT
         ingredient_id AS ingredientId,
         ingredient_name AS ingredientName,

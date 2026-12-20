@@ -4,7 +4,7 @@ import com.github.pagehelper.PageInfo;
 import kr.swdl.foodingredientmanagement.dto.*;
 import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
 import kr.swdl.foodingredientmanagement.ingredient.service.IngredientService;
-import kr.swdl.foodingredientmanagement.repository.vo.IngredientListVO;
+import kr.swdl.foodingredientmanagement.ingredient.vo.IngredientListVO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;

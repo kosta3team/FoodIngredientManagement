@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.repository.vo;
+package kr.swdl.foodingredientmanagement.ingredient.vo;
 
 import lombok.Data;
 import lombok.NoArgsConstructor;

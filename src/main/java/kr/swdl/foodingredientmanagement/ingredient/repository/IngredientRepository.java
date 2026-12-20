@@ -2,8 +2,8 @@ package kr.swdl.foodingredientmanagement.ingredient.repository;
 
 import kr.swdl.foodingredientmanagement.dto.IngredientDetailDTO;
 import kr.swdl.foodingredientmanagement.dto.IngredientInsertDTO;
-import kr.swdl.foodingredientmanagement.repository.vo.IngredientListVO;
-import kr.swdl.foodingredientmanagement.repository.vo.IngredientVO;
+import kr.swdl.foodingredientmanagement.ingredient.vo.IngredientListVO;
+import kr.swdl.foodingredientmanagement.ingredient.vo.IngredientVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
