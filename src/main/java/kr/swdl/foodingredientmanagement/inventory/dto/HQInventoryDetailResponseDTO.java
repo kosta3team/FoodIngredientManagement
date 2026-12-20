@@ -1,20 +1,21 @@
-package kr.swdl.foodingredientmanagement.controller.response;
+package kr.swdl.foodingredientmanagement.inventory.dto;
 
 import lombok.Builder;
 import lombok.Data;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 /**
  * Please explain the class!!
  *
  * @author : jungdayoung
- * @fileName : StoreInventoryDetailResponseDTO
- * @since : 2026. 11. 27.
+ * @fileName : HqInventoryDetailResponseDTO
+ * @since : 2026. 11. 25.
  */
 @Data
 @Builder
-public class StoreInventoryDetailResponseDTO {
+public class HQInventoryDetailResponseDTO {
     // 기본 정보
     private String storeName;
     private String ingredientName;
@@ -29,7 +30,13 @@ public class StoreInventoryDetailResponseDTO {
     private int summerConsumptionPeriod;
     private String userName;
 
-    // 사용 이력
-    private List<StoreInventoryUsageResponseDTO> usageList;
-}
+    // 입고 정보 (최근 입고 1건)
+    private LocalDateTime manufactureAt;
+    private LocalDateTime expirationDate;
+    private LocalDateTime storeAt;
+    private int orderQuantity;
 
+    // 사용 이력
+    private List<HQInventoryUsageResponseDTO> usageList;
+
+}

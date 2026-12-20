@@ -1,33 +1,30 @@
-package kr.swdl.foodingredientmanagement.controller.response;
+package kr.swdl.foodingredientmanagement.inventory.dto;
 
 import lombok.Builder;
 import lombok.Data;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 /**
  * Please explain the class!!
  *
  * @author : jungdayoung
- * @fileName : StoreInventoryListResponseDTO
- * @since : 2026. 11. 26.
+ * @fileName : HqInventoryListResponseDTO
+ * @since : 2026. 11. 25.
  */
 @Data
 @Builder
-public class StoreInventoryListResponseDTO {
-
-    // 분류 , 식재료명, 보관유형, 잔여수량 + 단위, 담당자
-
-    private String subCategoryName;
+public class HQInventoryListResponseDTO {
+    private String storeName;
     private String ingredientName;
     private String storageType;
     private int currentQuantity;
     private String orderUnit;
+    private LocalDateTime storeAt;
+    private LocalDateTime consumptionAt;
     private String userName;
-
 
     private Long storeId;
     private Long ingredientId;
-
-
+    private Long orderDetailId;
 }
