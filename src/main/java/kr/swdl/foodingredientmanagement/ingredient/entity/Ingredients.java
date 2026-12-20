@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.repository.entitiy;
+package kr.swdl.foodingredientmanagement.ingredient.entity;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
