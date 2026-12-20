@@ -124,6 +124,32 @@
         </div>
       </div>
 
+      <!-- ================= 판매관리 ================= -->
+      <div class="nav-group">
+
+        <a href="#" class="nav-link nav-parent">
+          <span aria-hidden="true">📊</span>
+          <span class="ms-2">판매관리</span>
+          <span class="ms-auto" aria-hidden="true">⌄</span>
+        </a>
+
+        <div class="nav-submenu">
+
+          <!-- 본사 직원 / 본사 관리자 -->
+          <a th:href="@{/hq/sales}"
+             sec:authorize="hasAnyRole('HQ', 'HQ_ADMIN')">
+            판매 목록 조회
+          </a>
+
+          <!-- 직영점 직원 -->
+          <a th:href="@{/store/sales}"
+             sec:authorize="hasRole('STORE')">
+            판매 목록 조회
+          </a>
+
+        </div>
+      </div>
+
     </nav>
   </div>
 
