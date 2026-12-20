@@ -5,7 +5,7 @@
 <mapper namespace="kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository">
 
 
-    <select id="getInventoryList" resultType="kr.swdl.foodingredientmanagement.repository.vo.InventoryListVO">
+    <select id="getInventoryList" resultType="kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO">
         SELECT
         s.store_id               AS storeId,
         i.ingredient_id          AS ingredientId,
@@ -58,7 +58,7 @@
 
 
 
-    <select id="getInventoryDetail" resultType="kr.swdl.foodingredientmanagement.repository.vo.InventoryListVO">
+    <select id="getInventoryDetail" resultType="kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO">
         SELECT
             s.store_id                  AS storeId,
             i.ingredient_id             AS ingredientId,
@@ -90,7 +90,7 @@
     </select>
 
 
-    <select id="getInventoryOrder" resultType="kr.swdl.foodingredientmanagement.repository.vo.InventoryOrderVO">
+    <select id="getInventoryOrder" resultType="kr.swdl.foodingredientmanagement.inventory.vo.InventoryOrderVO">
         SELECT
             od.order_detail_id                                            AS orderDetailId,
             od.ingredient_id                                              AS ingredientId,
@@ -108,7 +108,7 @@
     </select>
 
 
-    <select id="getInventoryUsageList" resultType="kr.swdl.foodingredientmanagement.repository.vo.InventoryUsageListVO">
+    <select id="getInventoryUsageList" resultType="kr.swdl.foodingredientmanagement.inventory.vo.InventoryUsageListVO">
 
         SELECT
             iu.consumption_at              AS consumptionAt,
@@ -130,7 +130,7 @@
     </select>
 
 
-    <select id="getStoreInventoryList" resultType="kr.swdl.foodingredientmanagement.repository.vo.InventoryListVO">
+    <select id="getStoreInventoryList" resultType="kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO">
         SELECT
         s.store_id          AS storeId,
         i.ingredient_id     AS ingredientId,
@@ -196,7 +196,7 @@
     </select>
 
     <!-- 폐기용: 직영점·식재료의 남은 수량이 있는 입고 건 목록 -->
-    <select id="getInventoryBatchList" resultType="kr.swdl.foodingredientmanagement.repository.vo.InventoryBatchVO">
+    <select id="getInventoryBatchList" resultType="kr.swdl.foodingredientmanagement.inventory.vo.InventoryBatchVO">
         SELECT
         od.order_detail_id                                            AS orderDetailId,
         od.manufacture_at                                             AS manufactureAt,

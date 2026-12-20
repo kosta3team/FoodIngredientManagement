@@ -1,9 +1,9 @@
 package kr.swdl.foodingredientmanagement.repository;
 
 import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
-import kr.swdl.foodingredientmanagement.repository.vo.InventoryListVO;
-import kr.swdl.foodingredientmanagement.repository.vo.InventoryOrderVO;
-import kr.swdl.foodingredientmanagement.repository.vo.InventoryUsageListVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryOrderVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryUsageListVO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.repository.vo;
+package kr.swdl.foodingredientmanagement.inventory.vo;
 
 
 import lombok.*;

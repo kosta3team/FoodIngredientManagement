@@ -9,9 +9,9 @@ import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryListRe
 import kr.swdl.foodingredientmanagement.dto.InventoryDisposalRequestDTO;
 import kr.swdl.foodingredientmanagement.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
-import kr.swdl.foodingredientmanagement.repository.vo.InventoryListVO;
-import kr.swdl.foodingredientmanagement.repository.vo.InventoryOrderVO;
-import kr.swdl.foodingredientmanagement.repository.vo.InventoryUsageListVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryOrderVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryUsageListVO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
