@@ -2,6 +2,7 @@ package kr.swdl.foodingredientmanagement.service;
 
 import com.github.pagehelper.PageInfo;
 import kr.swdl.foodingredientmanagement.dto.*;
+import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
 import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
 import kr.swdl.foodingredientmanagement.repository.*;
 import kr.swdl.foodingredientmanagement.repository.entitiy.DisposalAppInfos;
