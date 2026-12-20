@@ -25,6 +25,7 @@ import kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO;
 import kr.swdl.foodingredientmanagement.disposal.vo.HQDisposalListVO;
 import kr.swdl.foodingredientmanagement.disposal.vo.StoreDisposalListVO;
 import kr.swdl.foodingredientmanagement.user.service.UserService;
+import kr.swdl.foodingredientmanagement.util.ImageHandler;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

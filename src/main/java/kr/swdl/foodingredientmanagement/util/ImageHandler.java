@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.disposal.service;
+package kr.swdl.foodingredientmanagement.util;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
