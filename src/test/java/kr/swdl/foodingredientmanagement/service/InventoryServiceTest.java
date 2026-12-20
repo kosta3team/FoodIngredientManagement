@@ -8,6 +8,7 @@ import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryDetail
 import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryListResponseDTO;
 import kr.swdl.foodingredientmanagement.dto.InventoryDisposalRequestDTO;
 import kr.swdl.foodingredientmanagement.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
 import kr.swdl.foodingredientmanagement.repository.vo.InventoryListVO;
 import kr.swdl.foodingredientmanagement.repository.vo.InventoryOrderVO;
 import kr.swdl.foodingredientmanagement.repository.vo.InventoryUsageListVO;

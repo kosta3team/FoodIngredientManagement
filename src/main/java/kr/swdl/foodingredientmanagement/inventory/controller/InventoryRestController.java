@@ -10,8 +10,8 @@ import kr.swdl.foodingredientmanagement.controller.response.StoreInventoryListRe
 import kr.swdl.foodingredientmanagement.dto.InventoryBatchResponseDTO;
 import kr.swdl.foodingredientmanagement.dto.InventoryDisposalRequestDTO;
 import kr.swdl.foodingredientmanagement.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
 import kr.swdl.foodingredientmanagement.security.util.AuthUser;
-import kr.swdl.foodingredientmanagement.service.InventoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
