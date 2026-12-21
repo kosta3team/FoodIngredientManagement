@@ -4,7 +4,7 @@ import kr.swdl.foodingredientmanagement.inventory.vo.InventoryBatchVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryOrderVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryUsageListVO;
-import kr.swdl.foodingredientmanagement.repository.vo.*;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO;
 import org.apache.ibatis.annotations.Mapper;
 import org.apache.ibatis.annotations.Param;
 
@@ -40,7 +40,7 @@ public interface InventoryRepository {
 
   
 
-    OrderDetailVO findById(@Param("orderDetailId")Long orderDetailId);
+    InventoryVO getById(@Param("orderDetailId")Long orderDetailId);
 
 
   int updateCurrentQuantityById(@Param("orderDetailId") Long orderDetailId,

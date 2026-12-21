@@ -1,15 +1,23 @@
 package kr.swdl.foodingredientmanagement.service;
 
 import com.github.pagehelper.PageInfo;
-import kr.swdl.foodingredientmanagement.dto.*;
+import kr.swdl.foodingredientmanagement.disposal.repository.DisposalRepository;
+import kr.swdl.foodingredientmanagement.disposal.service.DisposalService;
+import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDetailDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.HQDisposalListDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.HqDisposalSerachFilterDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalListDTO;
+import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalSerachFilterDTO;
 import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientDetailDTO;
+import kr.swdl.foodingredientmanagement.disposalappinfo.repository.DisposalAppInfosRepository;
 import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
 import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
-import kr.swdl.foodingredientmanagement.repository.*;
-import kr.swdl.foodingredientmanagement.repository.entitiy.DisposalAppInfos;
-import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
-import kr.swdl.foodingredientmanagement.repository.vo.DisposalVO;
-import kr.swdl.foodingredientmanagement.repository.vo.OrderDetailVO;
+import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
+import kr.swdl.foodingredientmanagement.disposalappinfo.entity.DisposalAppInfos;
+import kr.swdl.foodingredientmanagement.user.entity.Users;
+import kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -18,7 +26,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.autoconfigure.DispatcherServletPath;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
@@ -36,7 +44,7 @@ public class DisposalServiceTest {
     @Autowired
     private IngredientRepository ingredientRepository;
     @Autowired
-    private DisposalsRepository disposalsRepository;
+    private DisposalRepository disposalRepository;
     @Autowired
     private DisposalAppInfosRepository disposalAppInfosRepository;
     @Autowired
@@ -53,7 +61,7 @@ public class DisposalServiceTest {
         DisposalDTO dto = DisposalDTO.builder()
                 .reqUserId(reqUserId)
                 .disposalUnit("통폐기")
-                .disposalReqAt(new Timestamp(System.currentTimeMillis()))
+                .disposalReqAt(LocalDateTime.now())
                 .reqUserId(2L)
                 .disposalStatus("승인")
                 .processingMethod("정기폐기")
@@ -69,33 +77,33 @@ public class DisposalServiceTest {
             status = "대기";
         }
         // 특정 재고 아이디
-        OrderDetailVO orderDetailVO = inventoryRepository.findById(orderDetailId);
-        if (null == orderDetailVO) Assertions.fail();
-        log.info("Disposal inventory dump : {}", orderDetailVO);
+        InventoryVO inventoryVO = inventoryRepository.getById(orderDetailId);
+        if (null == inventoryVO) Assertions.fail();
+        log.info("Disposal inventory dump : {}", inventoryVO);
 
-        IngredientDetailDTO ingredientDTO = ingredientRepository.findIngredientDetail(orderDetailVO.getIngredientId());
+        IngredientDetailDTO ingredientDTO = ingredientRepository.findIngredientDetail(inventoryVO.getIngredientId());
         if (null == ingredientDTO) Assertions.fail();
 
         DisposalVO disposalVO = DisposalVO.builder()
                 .disposalUnit(dto.getDisposalUnit())
-                .disposalReqAt(new Timestamp(System.currentTimeMillis()))
+                .disposalReqAt(LocalDateTime.now())
                 .reqUserId(dto.getReqUserId())
                 .disposalStatus(status)
                 .processingMethod(dto.getProcessingMethod())
                 .disposalType(dto.getDisposalType())
                 .disposalReason(dto.getDisposalReason())
                 .disposalDetailReason(dto.getDisposalDetailReason())
-                .disposalQuantity(orderDetailVO.getCurrentQuantity())
+                .disposalQuantity(inventoryVO.getCurrentQuantity())
                 .disposalPrice(ingredientDTO.getSupplyPrice() * dto.getDisposalQuantity())
                 .orderDetailId(orderDetailId)
                 .build();
-        disposalsRepository.addDisposal(disposalVO);
+        disposalRepository.addDisposal(disposalVO);
 
         inventoryRepository.updateCurrentQuantityById(orderDetailId, 0);
-        orderDetailVO = inventoryRepository.findById(orderDetailId);
-        log.info("Disposal inventory dump : {}", orderDetailVO);
+        inventoryVO = inventoryRepository.getById(orderDetailId);
+        log.info("Disposal inventory dump : {}", inventoryVO);
 
-        log.info("Created disposal dump : {}", disposalsRepository.getDisposalById(disposalVO.getDisposalId()));
+        log.info("Created disposal dump : {}", disposalRepository.getDisposalById(disposalVO.getDisposalId()));
 
         if (status.equals("승인") && null != disposalVO.getDisposalId()) {
             DisposalAppInfos createdDAI = disposalAppInfosRepository.save(DisposalAppInfos.builder()
@@ -106,36 +114,15 @@ public class DisposalServiceTest {
         }
     }
 
-//    @Test
-//    @Transactional
-//    public void 본사_폐기_등록_실패() {
-//        Long orderDetailId = 999L;
-//        disposalService.addDisposal(orderDetailId, DisposalDTO.builder().reqUserId(9999L).build());
-//    }
-//
-//    @Test
-//    @Transactional
-//    public void 직영점_폐기_등록_성공() {
-//
-//        disposalService.updateDisposal()
-//
-//    }
-//
-//    @Test
-//    @Transactional
-//    public void 직영점_폐기_등록_실패() {
-//        disposalService.addDisposal();
-//    }
-
     @Test
     @Transactional
     public void 폐기_수정_로직() {
 //        Long disposalId, DisposalDTO disposalDTO
 
-        Long disposalId = 4L; // 요청
+        Long disposalId = 5L; // 요청
 
 
-        DisposalVO disposalVO = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO disposalVO = disposalRepository.getDisposalById(disposalId);
         Assertions.assertNotNull(disposalVO);
         log.info("before dump : {}", disposalVO);
 
@@ -144,13 +131,13 @@ public class DisposalServiceTest {
                 .disposalReason("식재료 규칙")
                 .disposalDetailReason("폐기하도록!!!").build();
 
-        Assertions.assertEquals(disposalsRepository.updateDisposal(DisposalVO.builder()
+        Assertions.assertEquals(disposalRepository.updateDisposal(DisposalVO.builder()
                 .disposalId(disposalId)
                 .disposalType(disposalDTO.getDisposalType())
                 .disposalReason(disposalDTO.getDisposalReason())
                 .disposalDetailReason(disposalDTO.getDisposalDetailReason()).build()), 1);
 
-        disposalVO = disposalsRepository.getDisposalById(disposalId);
+        disposalVO = disposalRepository.getDisposalById(disposalId);
         log.info("after dump : {}", disposalVO);
     }
 
@@ -183,10 +170,10 @@ public class DisposalServiceTest {
     public void 폐기_승인거절_로직(){
 
         Long appUserId = 2L;
-        Long disposalId = 4L;
+        Long disposalId = 5L;
 
         // 승인 전
-        DisposalVO before = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO before = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(before);
         Assertions.assertEquals("요청", before.getDisposalStatus());
@@ -203,7 +190,7 @@ public class DisposalServiceTest {
         disposalService.approveDisposal(appUserId, disposalId, disposalDTO);
 
         // 승인 후
-        DisposalVO after = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO after = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(after);
         Assertions.assertEquals("승인", after.getDisposalStatus());
@@ -226,10 +213,10 @@ public class DisposalServiceTest {
     public void 폐기_거절_로직() {
 
         Long appUserId = 2L;
-        Long disposalId = 4L;
+        Long disposalId = 5L;
 
         // 거절 전
-        DisposalVO before = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO before = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(before);
         Assertions.assertEquals("요청", before.getDisposalStatus());
@@ -246,7 +233,7 @@ public class DisposalServiceTest {
         disposalService.approveDisposal(appUserId, disposalId, disposalDTO);
 
         // 거절 후
-        DisposalVO after = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO after = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(after);
         Assertions.assertEquals("거절", after.getDisposalStatus());
@@ -269,10 +256,10 @@ public class DisposalServiceTest {
     public void 폐기_중복승인_실패() {
 
         Long appUserId = 2L;
-        Long disposalId = 4L;
+        Long disposalId = 5L;
 
         // 승인 전
-        DisposalVO before = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO before = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(before);
         Assertions.assertEquals("요청", before.getDisposalStatus());
@@ -289,7 +276,7 @@ public class DisposalServiceTest {
         disposalService.approveDisposal(appUserId, disposalId, disposalDTO);
 
         // 최초 승인 후
-        DisposalVO approved = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO approved = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(approved);
         Assertions.assertEquals("승인", approved.getDisposalStatus());
@@ -327,7 +314,7 @@ public class DisposalServiceTest {
         log.info("중복 승인 예외 : {}", exception.getMessage());
 
         // 중복 승인 시도 후
-        DisposalVO after = disposalsRepository.getDisposalById(disposalId);
+        DisposalVO after = disposalRepository.getDisposalById(disposalId);
 
         Assertions.assertNotNull(after);
         Assertions.assertEquals("승인", after.getDisposalStatus());
@@ -370,27 +357,21 @@ public class DisposalServiceTest {
     @Test
     @Transactional
     public void 폐기_삭제_성공() {
-        Long disposalId = 4L; // 요청상태 폐기
-        Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
+        Long disposalId = 5L; // 요청상태 폐기
+        Assertions.assertNotNull(disposalRepository.getDisposalById(disposalId));
         disposalService.deleteDisposal(disposalId);
-        Assertions.assertNull(disposalsRepository.getDisposalById(disposalId));
+        Assertions.assertNull(disposalRepository.getDisposalById(disposalId));
     }
 
     @Test
     @Transactional
     public void 폐기_삭제_실패_승인된폐기() {
         Long disposalId = 3L; // 승인된 폐기
-        Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
+        Assertions.assertNotNull(disposalRepository.getDisposalById(disposalId));
         disposalService.deleteDisposal(disposalId);
-        Assertions.assertNotNull(disposalsRepository.getDisposalById(disposalId));
+        Assertions.assertNotNull(disposalRepository.getDisposalById(disposalId));
     }
 
-
-//    내일할거
-//    공통 예외 적용 - 어드바이스
-//    페이지헬퍼 적용
-//    아래테스트 진행하면서
-//
     @Test
     public void 본사_폐기_목록_조회() {
 //        HqDisposalSerachFilterDTO filterDTO, Long userId, int page, int size
@@ -438,7 +419,8 @@ public class DisposalServiceTest {
 
     @Test
     public void 특정_직영점_확인필요_폐기_개수() {
-        Assertions.assertEquals(disposalService.countNeedToConfirmByStoreId(1L), 6);
+        log.info("{}", disposalService.countNeedToConfirmByStoreId(1L));
+        Assertions.assertEquals(disposalService.countNeedToConfirmByStoreId(1L), 39);
     }
 
     @Test

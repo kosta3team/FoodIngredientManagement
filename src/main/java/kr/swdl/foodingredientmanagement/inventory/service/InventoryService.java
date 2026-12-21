@@ -2,30 +2,25 @@ package kr.swdl.foodingredientmanagement.inventory.service;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import kr.swdl.foodingredientmanagement.dto.DisposalDTO;
-import kr.swdl.foodingredientmanagement.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
+import kr.swdl.foodingredientmanagement.exception.NotFoundException;
+import kr.swdl.foodingredientmanagement.exception.UpdateFailedException;
 import kr.swdl.foodingredientmanagement.inventory.dto.*;
-import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
-import kr.swdl.foodingredientmanagement.inventory.vo.InventoryBatchVO;
+import kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryOrderVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryUsageListVO;
-import kr.swdl.foodingredientmanagement.repository.DisposalCategoryRepository;
-import kr.swdl.foodingredientmanagement.service.DisposalService;
+import kr.swdl.foodingredientmanagement.inventory.repository.InventoryRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
-import java.sql.Timestamp;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 @RequiredArgsConstructor
 public class InventoryService {
     private final InventoryRepository inventoryRepository;
-    private final DisposalCategoryRepository disposalCategoryRepository;
-    private final DisposalService disposalService;
 
     // 본사 전체 재고 목록 조회
     public List<InventoryListVO> getInventoryList() {
@@ -104,22 +99,14 @@ public class InventoryService {
                 .storageType(dto.getStorageType())
                 .currentQuantity(dto.getCurrentQuantity())
                 .orderUnit(dto.getOrderUnit())
-                .storeAt(toLocalDateTime(dto.getStoreAt()))
-                .consumptionAt(toLocalDateTime(dto.getConsumptionAt()))
+                .storeAt(dto.getStoreAt())
+                .consumptionAt(dto.getConsumptionAt())
                 .userName(dto.getUserName())
                 .storeId(dto.getStoreId())
                 .ingredientId(dto.getIngredientId())
                 .orderDetailId(dto.getOrderDetailId())
                 .build();
     }
-
-    private LocalDateTime toLocalDateTime(Timestamp ts) {
-        return ts == null ? null : ts.toLocalDateTime();
-    }
-
-
-
-
 
     // 본사 재고 상세 (화면)
     public HQInventoryDetailResponseDTO getHqInventoryDetail(Long storeId, Long ingredientId, Long orderDetailId) {
@@ -130,8 +117,8 @@ public class InventoryService {
         List<HQInventoryUsageResponseDTO> usageList =
                 getInventoryUsageList(storeId, ingredientId).stream()
                         .map(u -> HQInventoryUsageResponseDTO.builder()
-                                .consumptionAt(toLocalDateTime(u.getConsumptionAt()))
-                                .managementStartAt(toLocalDateTime(u.getManagementStartAt()))
+                                .consumptionAt(u.getConsumptionAt())
+                                .managementStartAt(u.getManagementStartAt())
                                 .usageQuantity(u.getUsageQuantity())
                                 .orderUnit(u.getOrderUnit())
                                 .build())
@@ -152,9 +139,9 @@ public class InventoryService {
                 .summerConsumptionPeriod(detail.getSummerConsumptionPeriod())
                 .userName(detail.getUserName())
                 // 입고 정보 (입고 건이 없으면 비워 둠)
-                .manufactureAt(latest == null ? null : toLocalDateTime(latest.getManufactureAt()))
-                .expirationDate(latest == null ? null : toLocalDateTime(latest.getExpirationDate()))
-                .storeAt(latest == null ? null : toLocalDateTime(latest.getStoreAt()))
+                .manufactureAt(latest == null ? null : latest.getManufactureAt())
+                .expirationDate(latest == null ? null : latest.getExpirationDate())
+                .storeAt(latest == null ? null : latest.getStoreAt())
                 .orderQuantity(latest == null ? 0 : latest.getOrderQuantity())
                 // 사용 이력
                 .usageList(usageList)
@@ -191,11 +178,11 @@ public class InventoryService {
         List<StoreInventoryUsageResponseDTO> usageList =
                 getInventoryUsageList(storeId, ingredientId).stream()
                         .map(u -> StoreInventoryUsageResponseDTO.builder()
-                                .consumptionAt(toLocalDateTime(u.getConsumptionAt()))
-                                .managementStartAt(toLocalDateTime(u.getManagementStartAt()))
-                                .expirationAt(toLocalDateTime(u.getExpirationAt()))
-                                .manufactureAt(toLocalDateTime(u.getManufactureAt()))
-                                .storeAt(toLocalDateTime(u.getStoreAt()))
+                                .consumptionAt(u.getConsumptionAt())
+                                .managementStartAt(u.getManagementStartAt())
+                                .expirationAt(u.getExpirationAt())
+                                .manufactureAt(u.getManufactureAt())
+                                .storeAt(u.getStoreAt())
                                 .orderQuantity(u.getOrderQuantity())
                                 .usageQuantity(u.getUsageQuantity())
                                 .orderUnit(u.getOrderUnit())
@@ -219,72 +206,14 @@ public class InventoryService {
                 .build();
     }
 
-
-    // 폐기유형 목록
-    public List<String> getDisposalTypeList() {
-        return disposalCategoryRepository.getDisposalTypes();
-    }
-
-    // 폐기유형별 사유 목록
-    public List<String> getDisposalReasonList(String disposalType) {
-        return disposalCategoryRepository.getDisposalReasonsByDisposalType(disposalType);
-    }
-
-
-
-
-    public void addStoreDisposal(UserDTO user, InventoryDisposalRequestDTO request) {
-        if (!"STORE".equals(user.getRole()) || user.getStoreId() == null) {
-            throw new IllegalArgumentException("직영점 직원만 폐기 요청할 수 있습니다.");
-        }
-        addDisposal(user.getStoreId(), user.getUserId(), request);
-    }
-
-    public void addHqDisposal(UserDTO user, InventoryDisposalRequestDTO request) {
-        if (!user.getRole().startsWith("HQ")) {
-            throw new IllegalArgumentException("본사 직원만 폐기 등록할 수 있습니다.");
-        }
-        if (request.getStoreId() == null) {
-            throw new IllegalArgumentException("직영점 정보가 없습니다.");
-        }
-        addDisposal(request.getStoreId(), user.getUserId(), request);
-    }
-
-    private void addDisposal(Long storeId, Long reqUserId, InventoryDisposalRequestDTO request) {
-        InventoryBatchVO batch = inventoryRepository.getInventoryBatchList(storeId, request.getIngredientId()).stream()
-                .filter(b -> b.getOrderDetailId().equals(request.getOrderDetailId()))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("폐기할 수 없는 입고 건입니다."));
-
-        String detail = null;
-        if ("직접 입력".equals(request.getDisposalReason())) {
-            detail = request.getDisposalDetailReason() == null ? "" : request.getDisposalDetailReason().trim();
-            if (detail.isEmpty()) {
-                throw new IllegalArgumentException("직접 입력한 폐기 사유를 입력해주세요.");
-            }
-        }
-
-        DisposalDTO disposal = DisposalDTO.builder()
-                .reqUserId(reqUserId)
-                .disposalUnit("통폐기")
-                .disposalQuantity(batch.getCurrentQuantity())
-                .processingMethod(request.getProcessingMethod())
-                .disposalType(request.getDisposalType())
-                .disposalReason(request.getDisposalReason())
-                .disposalDetailReason(detail)
-                .build();
-
-        disposalService.addDisposal(request.getOrderDetailId(), disposal);
-    }
-
     public List<InventoryBatchResponseDTO> getInventoryBatchList(Long storeId, Long ingredientId) {
         return inventoryRepository.getInventoryBatchList(storeId, ingredientId).stream()
                 .map(vo -> InventoryBatchResponseDTO.builder()
                         .orderDetailId(vo.getOrderDetailId())
-                        .manufactureAt(toLocalDateTime(vo.getManufactureAt()))
-                        .expirationDate(toLocalDateTime(vo.getExpirationDate()))
-                        .storeAt(toLocalDateTime(vo.getStoreAt()))
-                        .consumptionAt(toLocalDateTime(vo.getConsumptionAt()))
+                        .manufactureAt(vo.getManufactureAt())
+                        .expirationDate(vo.getExpirationDate())
+                        .storeAt(vo.getStoreAt())
+                        .consumptionAt(vo.getConsumptionAt())
                         .orderQuantity(vo.getOrderQuantity())
                         .currentQuantity(vo.getCurrentQuantity())
                         .orderUnit(vo.getOrderUnit())
@@ -292,4 +221,20 @@ public class InventoryService {
                 .toList();
     }
 
+    public InventoryDTO getInventoryById(Long orderDetailId) {
+        InventoryVO inventoryVO = inventoryRepository.getById(orderDetailId);
+        if (null == inventoryVO) {
+            throw new NotFoundException(ErrorDomain.ORDER_DETAIL);
+        }
+        return InventoryDTO.builder()
+                .orderDetailId(orderDetailId)
+                .supplyPrice(inventoryVO.getSupplyPrice())
+                .currentQuantity(inventoryVO.getCurrentQuantity()).build();
+    }
+
+    public void updateQuantity(Long orderDetailId, int quantity) {
+        if (0 == inventoryRepository.updateCurrentQuantityById(orderDetailId, quantity)) {
+            throw new UpdateFailedException(ErrorDomain.INVENTORY);
+        }
+    }
 }

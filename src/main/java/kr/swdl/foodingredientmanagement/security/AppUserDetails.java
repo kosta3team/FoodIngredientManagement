@@ -1,6 +1,6 @@
 package kr.swdl.foodingredientmanagement.security;
 
-import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
+import kr.swdl.foodingredientmanagement.user.entity.Users;
 import lombok.RequiredArgsConstructor;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;

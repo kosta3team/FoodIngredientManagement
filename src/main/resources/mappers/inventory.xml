@@ -163,7 +163,7 @@
     </select>
 
 
-    <select id="findById" resultType="kr.swdl.foodingredientmanagement.repository.vo.OrderDetailVO">
+    <select id="getById" resultType="kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO">
         SELECT
             order_detail_id AS orderDetailId,
             order_quantity AS orderQuantity,

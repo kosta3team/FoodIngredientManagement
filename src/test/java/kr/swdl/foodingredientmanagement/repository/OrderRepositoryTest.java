@@ -1,13 +1,20 @@
 package kr.swdl.foodingredientmanagement.repository;
 
-import kr.swdl.foodingredientmanagement.dto.OrderStatusCountDTO;
-import kr.swdl.foodingredientmanagement.repository.vo.*;
+import kr.swdl.foodingredientmanagement.order.repository.OrderDetailsRepository;
+import kr.swdl.foodingredientmanagement.order.repository.OrderRepository;
+import kr.swdl.foodingredientmanagement.order.dto.OrderStatusCountDTO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderDetailDateUpdateVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderInfoVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderListVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderProgressVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderStatusVO;
+import kr.swdl.foodingredientmanagement.order.vo.OrderVO;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.*;
@@ -340,8 +347,8 @@ public class OrderRepositoryTest {
 
         OrderDetailDateUpdateVO vo = OrderDetailDateUpdateVO.builder()
                 .orderDetailId(1L)
-                .manufactureAt(Timestamp.valueOf("2026-11-28 10:00:00"))
-                .storeAt(Timestamp.valueOf("2026-11-29 10:00:00"))
+                .manufactureAt(LocalDateTime.of(2026,11,28,10,00,00))
+                .storeAt(LocalDateTime.of(2026,11,29,10,00,00))
                 .storeId(1L)
                 .build();
 

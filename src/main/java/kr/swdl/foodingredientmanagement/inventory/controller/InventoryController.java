@@ -1,17 +1,14 @@
 package kr.swdl.foodingredientmanagement.inventory.controller;
 
-
-import kr.swdl.foodingredientmanagement.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.inventory.dto.HQInventorySearchRequestDTO;
 import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventorySearchRequestDTO;
-import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
+import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.security.util.AuthUser;
+import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
 
 /**
  * Please explain the class!!

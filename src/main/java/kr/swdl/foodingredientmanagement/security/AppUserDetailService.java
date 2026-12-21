@@ -1,8 +1,8 @@
 
 package kr.swdl.foodingredientmanagement.security;
 
-import kr.swdl.foodingredientmanagement.repository.UserRepository;
-import kr.swdl.foodingredientmanagement.repository.entitiy.Users;
+import kr.swdl.foodingredientmanagement.user.repository.UserRepository;
+import kr.swdl.foodingredientmanagement.user.entity.Users;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -26,18 +26,18 @@ public class AppUserDetailService implements UserDetailsService {
                 );
 
         // 사용자 정보 로그
-        log.info("========== 로그인 사용자 정보 ==========");
-        log.info("회원 ID : {}", users.getUserId());
-        log.info("회원 이름 : {}", users.getUserName());
-        log.info("회원 이메일 : {}", users.getEmail());
-        log.info("회원 역할(DB) : {}", users.getRole());
-        log.info("담당 매장 ID : {}", users.getStoreId());
+        // log.info("========== 로그인 사용자 정보 ==========");
+//        log.info("회원 ID : {}", users.getUserId());
+//        log.info("회원 이름 : {}", users.getUserName());
+//        log.info("회원 이메일 : {}", users.getEmail());
+//        log.info("회원 역할(DB) : {}", users.getRole());
+//        log.info("담당 매장 ID : {}", users.getStoreId());
 
         // Spring Security 사용자 객체 생성
         AppUserDetails userDetails = new AppUserDetails(users);
 
         // 실제 등록된 권한 확인
-        log.info("Spring Security 권한 : {}", userDetails.getAuthorities());
+//         log.info("Spring Security 권한 : {}", userDetails.getAuthorities());
 
         return userDetails;
     }

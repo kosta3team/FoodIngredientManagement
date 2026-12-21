@@ -3,7 +3,6 @@ package kr.swdl.foodingredientmanagement.inventory.dto;
 import lombok.Builder;
 import lombok.Data;
 
-import java.sql.Timestamp;
 
 /**
  * Please explain the class!!

@@ -3,7 +3,7 @@ package kr.swdl.foodingredientmanagement.inventory.vo;
 
 import lombok.*;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -12,14 +12,14 @@ import java.sql.Timestamp;
 @ToString
 public class InventoryUsageListVO {
 
-    private Timestamp consumptionAt;
-    private Timestamp managementStartAt;
+    private LocalDateTime consumptionAt;
+    private LocalDateTime managementStartAt;
     private int usageQuantity;
     private String orderUnit;
 
-    private Timestamp expirationAt;
-    private Timestamp manufactureAt;
-    private Timestamp storeAt;
+    private LocalDateTime expirationAt;
+    private LocalDateTime manufactureAt;
+    private LocalDateTime storeAt;
     private int orderQuantity;
 
 

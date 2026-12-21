@@ -3,9 +3,9 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="kr.swdl.foodingredientmanagement.repository.OrderDetailsRepository">
+<mapper namespace="kr.swdl.foodingredientmanagement.order.repository.OrderDetailsRepository">
     <select id="countOrderStatus"
-            resultType="kr.swdl.foodingredientmanagement.dto.OrderStatusCountDTO">
+            resultType="kr.swdl.foodingredientmanagement.order.dto.OrderStatusCountDTO">
         SELECT
         (SELECT COUNT(*) FROM order_details
         WHERE order_status = '대기') AS waitingCount,
@@ -19,7 +19,7 @@
 
 
     <insert id="addOrderDetail"
-            parameterType="kr.swdl.foodingredientmanagement.repository.vo.OrderDetailVO"
+            parameterType="kr.swdl.foodingredientmanagement.inventory.vo.InventoryVO"
             useGeneratedKeys="true"
             keyProperty="orderDetailId">
         INSERT INTO order_details (
@@ -66,7 +66,7 @@
     </select>
 
     <update id="updateOrderDetailStatus"
-            parameterType="kr.swdl.foodingredientmanagement.repository.vo.OrderStatusVO">
+            parameterType="kr.swdl.foodingredientmanagement.order.vo.OrderStatusVO">
 
         UPDATE order_details
         SET
@@ -83,7 +83,7 @@
 
     <select id="selectOrderDetailList"
             parameterType="long"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.OrderDetailListVO">
+            resultType="kr.swdl.foodingredientmanagement.order.vo.OrderDetailListVO">
         SELECT
         od.order_detail_id AS orderDetailId,
         od.ingredient_id AS ingredientId,
@@ -104,7 +104,7 @@
 
     <select id="selectOrderInfoByOrderId"
             parameterType="long"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.OrderInfoVO">
+            resultType="kr.swdl.foodingredientmanagement.order.vo.OrderInfoVO">
 
         SELECT
         o.order_id AS orderId,
@@ -193,7 +193,7 @@
     </update>
 
     <update id="updateOrderDetailsDates"
-            parameterType="kr.swdl.foodingredientmanagement.repository.vo.OrderDetailDateUpdateVO">
+            parameterType="kr.swdl.foodingredientmanagement.order.vo.OrderDetailDateUpdateVO">
 
         UPDATE order_details od
         JOIN orders o

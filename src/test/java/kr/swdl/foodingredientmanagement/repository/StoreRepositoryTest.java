@@ -1,6 +1,7 @@
 package kr.swdl.foodingredientmanagement.repository;
 
-import kr.swdl.foodingredientmanagement.repository.entitiy.Stores;
+import kr.swdl.foodingredientmanagement.disposalstatics.repository.StoreRepository;
+import kr.swdl.foodingredientmanagement.disposalstatics.entity.Stores;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

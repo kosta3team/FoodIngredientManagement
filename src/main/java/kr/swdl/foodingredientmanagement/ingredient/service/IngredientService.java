@@ -2,12 +2,18 @@ package kr.swdl.foodingredientmanagement.ingredient.service;
 
 import com.github.pagehelper.PageHelper;
 import com.github.pagehelper.PageInfo;
-import kr.swdl.foodingredientmanagement.ingredient.dto.*;
-import kr.swdl.foodingredientmanagement.ingredient.entity.IngredientCategories;
+import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientAddRequestDTO;
+import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientDeleteRequestDTO;
+import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientDetailDTO;
+import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientDetailResponseDTO;
+import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientInsertDTO;
+import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientListResponseDTO;
+import kr.swdl.foodingredientmanagement.ingredient.dto.IngredientSearchRequestDTO;
 import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientCategoryRepository;
 import kr.swdl.foodingredientmanagement.ingredient.repository.IngredientRepository;
 import kr.swdl.foodingredientmanagement.exception.CreateFailedException;
 import kr.swdl.foodingredientmanagement.exception.ErrorDomain;
+import kr.swdl.foodingredientmanagement.ingredient.entity.IngredientCategories;
 import kr.swdl.foodingredientmanagement.ingredient.vo.IngredientListVO;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -144,7 +150,7 @@ public class IngredientService {
                 .consumptionPeriod(d.getConsumptionPeriod())
                 .summerConsumptionPeriod(d.getSummerConsumptionPeriod())
                 .usableFlag(d.getUsableFlag())
-                .registAt(d.getRegistAt() == null ? null : d.getRegistAt().toLocalDateTime())
+                .registAt(d.getRegistAt() == null ? null : d.getRegistAt())
                 .build();
     }
 

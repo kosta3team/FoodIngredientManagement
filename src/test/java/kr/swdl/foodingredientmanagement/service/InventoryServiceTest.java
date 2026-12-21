@@ -1,9 +1,16 @@
 package kr.swdl.foodingredientmanagement.service;
 
-import com.github.pagehelper.PageInfo;
-import kr.swdl.foodingredientmanagement.dto.UserDTO;
-import kr.swdl.foodingredientmanagement.inventory.dto.*;
+import kr.swdl.foodingredientmanagement.disposal.service.DisposalService;
+import kr.swdl.foodingredientmanagement.disposalcategory.service.DisposalCategoryService;
 import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
+import com.github.pagehelper.PageInfo;
+import kr.swdl.foodingredientmanagement.inventory.dto.HQInventorySearchRequestDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventorySearchRequestDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.HQInventoryListResponseDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryDetailResponseDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryListResponseDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.InventoryDisposalRequestDTO;
+import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryOrderVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryUsageListVO;
@@ -14,6 +21,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 @SpringBootTest
@@ -21,6 +29,10 @@ import java.util.List;
 public class InventoryServiceTest {
     @Autowired
     private InventoryService inventoryService;
+    @Autowired
+    private DisposalService disposalService;
+    @Autowired
+    private DisposalCategoryService disposalCategoryService;
 
     // 테스트용 로그인 사용자
     private final UserDTO storeUser = UserDTO.builder().userId(5L).role("STORE").storeId(2L).build();   // 이홍대(홍대점)
@@ -88,9 +100,9 @@ public class InventoryServiceTest {
 
         Assertions.assertFalse(list.isEmpty());
         for (InventoryListVO info : list) {
-            LocalDate storeDate = info.getStoreAt().toLocalDateTime().toLocalDate();
-            Assertions.assertFalse(storeDate.isBefore(start));
-            Assertions.assertFalse(storeDate.isAfter(end));
+            LocalDateTime storeDate = info.getStoreAt();
+            Assertions.assertFalse(storeDate.isBefore(start.atStartOfDay()));
+            Assertions.assertFalse(storeDate.isAfter(end.atStartOfDay()));
             log.info("{}", info);
         }
     }
@@ -112,9 +124,9 @@ public class InventoryServiceTest {
 
         Assertions.assertFalse(list.isEmpty());
         for (InventoryListVO info : list) {
-            LocalDate consumptionDate = info.getConsumptionAt().toLocalDateTime().toLocalDate();
-            Assertions.assertFalse(consumptionDate.isBefore(start));
-            Assertions.assertFalse(consumptionDate.isAfter(end));
+            LocalDateTime consumptionDate = info.getConsumptionAt();
+            Assertions.assertFalse(consumptionDate.isBefore(start.atStartOfDay()));
+            Assertions.assertFalse(consumptionDate.isAfter(end.atStartOfDay()));
             log.info("{}", info);
         }
     }
@@ -299,7 +311,7 @@ public class InventoryServiceTest {
 
     @Test
     public void 폐기유형_목록_조회_성공() {
-        Assertions.assertTrue(inventoryService.getDisposalTypeList().contains("위생(변질)"));
+        Assertions.assertTrue(disposalCategoryService.getDisposalTypes().contains("위생(변질)"));
     }
 
     @Test
@@ -307,7 +319,7 @@ public class InventoryServiceTest {
         InventoryDisposalRequestDTO request = new InventoryDisposalRequestDTO();
         request.setIngredientId(3L);
         request.setOrderDetailId(99999L);   // 우리 매장 목록에 없는 입고 건
-        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addStoreDisposal(storeUser, request));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> disposalService.addStoreDisposal(storeUser, request));
     }
 
     @Test
@@ -320,7 +332,7 @@ public class InventoryServiceTest {
         request.setDisposalReason("직접 입력");
         request.setDisposalDetailReason("   ");
 
-        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addStoreDisposal(storeUser, request));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> disposalService.addStoreDisposal(storeUser, request));
     }
 
     @Test
@@ -328,7 +340,7 @@ public class InventoryServiceTest {
         InventoryDisposalRequestDTO request = new InventoryDisposalRequestDTO();
         request.setIngredientId(3L);
         request.setOrderDetailId(1L);
-        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addHqDisposal(hqUser, request));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> disposalService.addHqDisposal(hqUser, request));
     }
 
     @Test
@@ -339,7 +351,7 @@ public class InventoryServiceTest {
         request.setStoreId(1L);
         request.setIngredientId(3L);
         request.setOrderDetailId(orderDetailId);
-        Assertions.assertThrows(IllegalArgumentException.class, () -> inventoryService.addHqDisposal(hqUser, request));
+        Assertions.assertThrows(IllegalArgumentException.class, () -> disposalService.addHqDisposal(hqUser, request));
     }
 }
 

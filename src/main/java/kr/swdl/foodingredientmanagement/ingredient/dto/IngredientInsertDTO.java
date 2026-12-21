@@ -1,6 +1,5 @@
 package kr.swdl.foodingredientmanagement.ingredient.dto;
 
-import jakarta.annotation.sql.DataSourceDefinition;
 import lombok.Builder;
 import lombok.Data;
 
