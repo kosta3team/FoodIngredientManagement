@@ -2,7 +2,7 @@ package kr.swdl.foodingredientmanagement.inventory.controller;
 
 import kr.swdl.foodingredientmanagement.inventory.dto.HQInventorySearchRequestDTO;
 import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventorySearchRequestDTO;
-import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.user.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.security.util.AuthUser;
 import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
 import lombok.RequiredArgsConstructor;
