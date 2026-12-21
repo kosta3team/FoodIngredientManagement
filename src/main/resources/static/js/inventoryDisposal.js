@@ -11,6 +11,11 @@
     const detailWrap = document.getElementById('disDetailWrap');
     const detailInput = document.getElementById('disDetail');
     const DIRECT = '직접 입력';
+    const unitSelect = document.getElementById('disUnit');
+    const qtyInput = document.getElementById('disQuantity');
+    const qtyUnit = document.getElementById('disQuantityUnit');
+    const PARTIAL = '부분폐기';
+    let capacity = 0;   // 입고 단위 1개 안의 낱개 수 (예: 계란 1판 = 30개)
 
     // 상세 사유 칸 보이기/숨기기
     function toggleDetail(show) {
@@ -43,7 +48,50 @@
         document.getElementById('disExpiration').textContent = day(b.expirationDate);
         document.getElementById('disConsumption').textContent = day(b.consumptionAt);
         document.getElementById('disCurrent').textContent = b.currentQuantity + ' ' + b.orderUnit;
-        document.getElementById('disQuantity').value = b.currentQuantity + ' ' + b.orderUnit;
+        applyUnit();
+    }
+
+    // 폐기단위에 따라 폐기수량 칸 전환
+    // 통폐기: 선택한 입고 건의 남은 수량 전체(읽기 전용) / 부분폐기: 입고 단위 1개 안의 낱개 수량 입력
+    async function applyUnit() {
+        const b = batches.find(x => String(x.orderDetailId) === batchSelect.value);
+        if (!b) return;
+        if (unitSelect.value !== PARTIAL) {
+            qtyInput.type = 'text';
+            qtyInput.readOnly = true;
+            qtyInput.removeAttribute('min');
+            qtyInput.removeAttribute('max');
+            qtyInput.value = b.currentQuantity + ' ' + b.orderUnit;
+            qtyUnit.classList.add('d-none');
+            return;
+        }
+        try {
+            // 직영점 화면(등록 API가 /store/...)은 직영점 상세 API, 본사 화면은 본사 상세 API로 낱개 수(capacity) 조회
+            const detailUrl = (modalEl.dataset.submitUrl || '').includes('/store/')
+                ? '/api/store/inventory/detail?ingredientId=' + ingredientId
+                : '/api/inventory/detail?storeId=' + storeId
+                    + '&ingredientId=' + ingredientId + '&orderDetailId=' + b.orderDetailId;
+            const d = await getJson(detailUrl);
+            capacity = Number(d.capacity) || 0;
+            qtyUnit.textContent = d.capacityUnit || '개';
+        } catch (e) {
+            alert(e.message);
+            unitSelect.value = '통폐기';
+            return applyUnit();
+        }
+        if (capacity <= 1) {
+            alert('낱개로 나눌 수 없는 식재료입니다.');
+            unitSelect.value = '통폐기';
+            return applyUnit();
+        }
+        qtyInput.type = 'number';
+        qtyInput.readOnly = false;
+        qtyInput.min = 1;
+        qtyInput.max = capacity - 1;
+        qtyInput.step = 1;
+        qtyInput.value = '';
+        qtyInput.placeholder = '1 ~ ' + (capacity - 1);
+        qtyUnit.classList.remove('d-none');
     }
 
     // 모달 열기
@@ -79,6 +127,7 @@
     }
 
     batchSelect.addEventListener('change', showBatch);
+    unitSelect.addEventListener('change', applyUnit);
 
     // 폐기유형 → 사유 목록
     typeSelect.addEventListener('change', async () => {
@@ -105,7 +154,18 @@
     form.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!form.reportValidity()) return;
-        if (!confirm('선택한 입고 건의 남은 수량 전체를 폐기 요청하시겠습니까?')) return;
+        const partial = unitSelect.value === PARTIAL;
+        if (partial) {
+            const q = Number(qtyInput.value);
+            if (!Number.isInteger(q) || q < 1 || q > capacity - 1) {
+                alert('폐기수량은 1 ~ ' + (capacity - 1) + ' 사이의 정수로 입력하세요.');
+                return;
+            }
+        }
+        const msg = partial
+            ? '선택한 입고 건에서 ' + qtyInput.value + ' ' + qtyUnit.textContent + '를 부분 폐기 요청하시겠습니까?'
+            : '선택한 입고 건의 남은 수량 전체를 폐기 요청하시겠습니까?';
+        if (!confirm(msg)) return;
 
         try {
             const res = await fetch(modalEl.dataset.submitUrl, {   // 화면마다 다른 API
@@ -115,6 +175,8 @@
                     storeId: Number(storeId),
                     ingredientId: Number(ingredientId),
                     orderDetailId: Number(batchSelect.value),
+                    disposalUnit: unitSelect.value,
+                    disposalQuantity: partial ? Number(qtyInput.value) : null,
                     processingMethod: document.getElementById('disMethod').value,
                     disposalType: typeSelect.value,
                     disposalReason: reasonSelect.value,

@@ -2,10 +2,10 @@
 <!DOCTYPE mapper  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 
-<mapper namespace="kr.swdl.foodingredientmanagement.repository.DisposalsRepository">
+<mapper namespace="kr.swdl.foodingredientmanagement.disposal.repository.DisposalRepository">
 
     <select id="getDisposals"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.DisposalVO">
+            resultType="kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO">
         SELECT d.disposal_id            AS disposalId,
                d.disposal_unit          AS disposalUnit,
                d.disposal_req_at        AS disposalReqAt,
@@ -25,7 +25,7 @@
 
     <!-- 폐기조회 -->
     <select id="getDisposalById"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.DisposalVO">
+            resultType="kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO">
         SELECT d.disposal_id            AS disposalId,
                d.disposal_unit          AS disposalUnit,
                d.disposal_req_at        AS disposalReqAt,
@@ -45,7 +45,7 @@
     </select>
 
     <!-- 폐기 등록 -->
-    <insert id="addDisposal" parameterType="kr.swdl.foodingredientmanagement.repository.vo.DisposalVO"
+    <insert id="addDisposal" parameterType="kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO"
             useGeneratedKeys="true"
             keyProperty="disposalId"
             keyColumn="disposal_id">
@@ -74,7 +74,7 @@
     </insert>
 
     <!-- 요청 상태에서만 폐기 유형 및 사유 수정 -->
-    <update id="updateDisposal" parameterType="kr.swdl.foodingredientmanagement.repository.vo.DisposalVO">
+    <update id="updateDisposal" parameterType="kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO">
         UPDATE disposals
         SET disposal_type          = #{disposalType},
             disposal_reason        = #{disposalReason},
@@ -84,7 +84,7 @@
     </update>
 
     <!-- 요청 상태에서만 승인 또는 거절 -->
-    <update id="approveDisposal" parameterType="kr.swdl.foodingredientmanagement.repository.vo.DisposalVO">
+    <update id="approveDisposal" parameterType="kr.swdl.foodingredientmanagement.disposal.vo.DisposalVO">
         UPDATE disposals
         SET disposal_app_at = #{disposalAppAt},
             disposal_status = #{disposalStatus},
@@ -106,8 +106,8 @@
 
 
     <select id="getHqDisposals"
-            parameterType="kr.swdl.foodingredientmanagement.dto.HqDisposalSerachFilterDTO"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.HQDisposalListVO">
+            parameterType="kr.swdl.foodingredientmanagement.disposal.dto.HqDisposalSerachFilterDTO"
+            resultType="kr.swdl.foodingredientmanagement.disposal.vo.HQDisposalListVO">
 
         SELECT
         d.disposal_id AS disposalId,
@@ -231,8 +231,8 @@
     </select>
 
     <select id="getStoreDisposals"
-            parameterType="kr.swdl.foodingredientmanagement.dto.StoreDisposalSerachFilterDTO"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.StoreDisposalListVO">
+            parameterType="kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalSerachFilterDTO"
+            resultType="kr.swdl.foodingredientmanagement.disposal.vo.StoreDisposalListVO">
 
         SELECT
         d.disposal_id AS disposalId,
@@ -292,7 +292,7 @@
 
     <!-- 폐기 PK 기준 상세 조회 -->
     <select id="getDisposalDetailByDisposalId"
-            resultType="kr.swdl.foodingredientmanagement.repository.vo.DisposalDetailVO">
+            resultType="kr.swdl.foodingredientmanagement.disposal.vo.DisposalDetailVO">
         SELECT
         d.disposal_id AS disposalId,
         d.order_detail_id AS orderDetailId,

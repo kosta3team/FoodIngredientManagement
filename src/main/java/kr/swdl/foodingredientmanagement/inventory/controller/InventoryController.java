@@ -1,0 +1,47 @@
+package kr.swdl.foodingredientmanagement.inventory.controller;
+
+import kr.swdl.foodingredientmanagement.inventory.dto.HQInventorySearchRequestDTO;
+import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventorySearchRequestDTO;
+import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.security.util.AuthUser;
+import kr.swdl.foodingredientmanagement.inventory.service.InventoryService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+/**
+ * Please explain the class!!
+ *
+ * @author : jungdayoung
+ * @fileName : HQInventoryController
+ * @since : 2026. 11. 26.
+ */
+@Controller
+@RequiredArgsConstructor
+public class InventoryController {
+    private final InventoryService inventoryService;
+
+    // 본사 재고 목록 화면
+    @GetMapping("/hq/inventory")
+    public String hqInventoryList(Model model,
+                                  @AuthUser UserDTO user,
+                                  @ModelAttribute("filter") HQInventorySearchRequestDTO filter,
+                                  @RequestParam(defaultValue = "1") int page) {
+        model.addAttribute("list", inventoryService.getHqInventoryList(filter, page));
+        model.addAttribute("loginUser", user);
+        return "inventory/hqInventoryList";
+    }
+
+    // 직영점 재고 목록 화면
+    @GetMapping("/store/inventory")
+    public String storeInventoryList(Model model,
+                                     @AuthUser UserDTO user,
+                                     @ModelAttribute("filter") StoreInventorySearchRequestDTO filter,
+                                     @RequestParam(defaultValue = "1") int page) {
+        model.addAttribute("list", inventoryService.getStoreInventoryList(user.getStoreId(), filter, page));
+        model.addAttribute("subCategoryList", inventoryService.getSubCategoryList());
+        model.addAttribute("loginUser", user);
+        return "inventory/storeInventoryList";
+    }
+}
