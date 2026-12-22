@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="kr.swdl.foodingredientmanagement.sale.repository.SaleRepository">
+
+    <!-- 1. 판매 목록 조회 (본사/직영점 공용) -->
+    <select id="getSaleList" resultType="kr.swdl.foodingredientmanagement.sale.vo.SaleListVO">
+        SELECT
+        s.sale_id                    AS saleId,
+        s.sale_at                    AS saleAt,
+        st.store_name                AS storeName,
+        (SELECT d2.menu_name
+        FROM sale_details d2
+        WHERE d2.sale_id = s.sale_id
+        ORDER BY d2.sale_detail_id
+        LIMIT 1)                   AS menuName,
+        COUNT(d.sale_detail_id)      AS menuCount,
+        COALESCE(SUM(d.sale_quantity), 0) AS totalQuantity,
+        COALESCE(s.total_price, 0)   AS totalPrice
+        FROM sales s
+        JOIN stores st ON st.store_id = s.store_id
+        LEFT JOIN sale_details d ON d.sale_id = s.sale_id
+        <where>
+            <if test="storeId != null">
+                AND s.store_id = #{storeId}
+            </if>
+            <if test="storeName != null and storeName != ''">
+                AND st.store_name LIKE CONCAT('%', #{storeName}, '%')
+            </if>
+            <if test="startDate != null">
+                AND s.sale_at &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND s.sale_at &lt; DATE_ADD(#{endDate}, INTERVAL 1 DAY)
+            </if>
+        </where>
+        GROUP BY s.sale_id, s.sale_at, st.store_name, s.total_price
+        ORDER BY s.sale_at DESC, s.sale_id DESC
+    </select>
+
+    <!-- 2. 판매 요약 (오늘 / 이번달). storeId 가 null 이면 전체 -->
+    <select id="getSaleSummary" resultType="kr.swdl.foodingredientmanagement.sale.vo.SaleSummaryVO">
+        SELECT
+        COALESCE(SUM(CASE WHEN DATE(sale_at) = CURDATE() THEN total_price END), 0) AS todayPrice,
+        COALESCE(SUM(total_price), 0)                                              AS monthPrice,
+        COUNT(CASE WHEN DATE(sale_at) = CURDATE() THEN 1 END)                      AS todayCount,
+        COUNT(*)                                                                   AS monthCount
+        FROM sales
+        WHERE sale_at &gt;= DATE_FORMAT(CURDATE(), '%Y-%m-01')
+        AND sale_at &lt;  DATE_ADD(DATE_FORMAT(CURDATE(), '%Y-%m-01'), INTERVAL 1 MONTH)
+        <if test="storeId != null">
+            AND store_id = #{storeId}
+        </if>
+    </select>
+
+    <!-- 3. 판매 상세 (메뉴별) -->
+    <select id="getSaleDetails" resultType="kr.swdl.foodingredientmanagement.sale.vo.SaleDetailVO">
+        SELECT
+        sale_detail_id                 AS saleDetailId,
+        menu_name                      AS menuName,
+        sale_quantity                  AS saleQuantity,
+        sale_price                     AS salePrice,
+        sale_quantity * sale_price     AS amount
+        FROM sale_details
+        WHERE sale_id = #{saleId}
+        ORDER BY sale_detail_id
+    </select>
+
+</mapper>
