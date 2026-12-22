@@ -1,4 +1,4 @@
-package kr.swdl.foodingredientmanagement.security.dto;
+package kr.swdl.foodingredientmanagement.user.dto;
 
 import lombok.Builder;
 import lombok.Data;

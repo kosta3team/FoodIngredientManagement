@@ -65,7 +65,7 @@ public class ImageHandler {
 
     private String makeUniqueName(String contentType) {
         String type = contentType.split("/")[1];
-        if (!type.equals("jpg") && !(type.equals("png"))) {
+        if (!type.equals("jpeg") && !(type.equals("png"))) {
             throw new IllegalArgumentException("This format is not supported. Please check if the media type is JPG or PNG.");
         }
         return UUID.randomUUID() + "." + type;

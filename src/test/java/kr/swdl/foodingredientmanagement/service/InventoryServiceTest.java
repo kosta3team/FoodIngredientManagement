@@ -10,7 +10,7 @@ import kr.swdl.foodingredientmanagement.inventory.dto.HQInventoryListResponseDTO
 import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryDetailResponseDTO;
 import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryListResponseDTO;
 import kr.swdl.foodingredientmanagement.inventory.dto.InventoryDisposalRequestDTO;
-import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.user.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryListVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryOrderVO;
 import kr.swdl.foodingredientmanagement.inventory.vo.InventoryUsageListVO;

@@ -8,7 +8,7 @@ import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.DisposalDetailDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.HqDisposalSerachFilterDTO;
 import kr.swdl.foodingredientmanagement.disposal.dto.StoreDisposalSerachFilterDTO;
-import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.user.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.security.util.AuthUser;
 import kr.swdl.foodingredientmanagement.disposal.service.DisposalService;
 import lombok.RequiredArgsConstructor;

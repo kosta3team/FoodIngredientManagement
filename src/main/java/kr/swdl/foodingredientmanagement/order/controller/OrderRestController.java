@@ -12,12 +12,12 @@ import kr.swdl.foodingredientmanagement.order.vo.OrderDetailListVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderInfoVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderIngredientVO;
 import kr.swdl.foodingredientmanagement.order.vo.OrderProgressVO;
-import kr.swdl.foodingredientmanagement.security.AppUserDetails;
 import kr.swdl.foodingredientmanagement.order.service.OrderService;
+import kr.swdl.foodingredientmanagement.user.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.security.util.AuthUser;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -53,10 +53,11 @@ public class OrderRestController {
     @GetMapping("/api/v1/hq/orders")
     public ResponseEntity<PageInfo<OrderRequestDTO>> getOrderList(
             @ModelAttribute OrderSearchRequestDTO search,
-            @AuthenticationPrincipal AppUserDetails userDetails) {
+            @AuthUser UserDTO userDTO
+    ) {
 
         // 로그인한 본사 직원 ID
-        Long userId = userDetails.getUserId();
+        Long userId = userDTO.getUserId();
 
         String storeName = null;
         Long orderId = null;
@@ -134,10 +135,11 @@ public class OrderRestController {
     @GetMapping("/api/v1/store/orders")
     public ResponseEntity<PageInfo<OrderRequestDTO>> getStoreOrderList(
             @ModelAttribute OrderStoreSearchDTO search,
-            @AuthenticationPrincipal AppUserDetails userDetails) {
+            @AuthUser UserDTO userDTO
+    ) {
 
         // 로그인한 사용자의 매장 ID 적용
-        search.setStoreId(userDetails.getStoreId());
+        search.setStoreId(userDTO.getStoreId());
 
         PageInfo<OrderRequestDTO> result =
                 orderService.getStoreOrderList(search);
@@ -147,12 +149,12 @@ public class OrderRestController {
 
     @GetMapping("/api/v1/store/orders/progress")
     public ResponseEntity<List<OrderProgressVO>> getOrderProgress(
-            @AuthenticationPrincipal AppUserDetails userDetails) {
+            @AuthUser UserDTO userDTO) {
 
-        Long storeId = userDetails.getStoreId();
+        Long storeId = userDTO.getStoreId();
 
         log.info("===== 로그인 매장 발주 진행 현황 조회 =====");
-        log.info("회원 ID: {}", userDetails.getUserId());
+        log.info("회원 ID: {}", userDTO.getUserId());
         log.info("매장 ID: {}", storeId);
 
         List<OrderProgressVO> result =
@@ -164,9 +166,9 @@ public class OrderRestController {
     @GetMapping("/api/v1/store/orders/{orderId}/items")
     public ResponseEntity<List<Map<String, Object>>> getStoreOrderDetailItems(
             @PathVariable Long orderId,
-            @AuthenticationPrincipal AppUserDetails userDetails) {
+            @AuthUser UserDTO userDTO) {
 
-        Long storeId = userDetails.getStoreId();
+        Long storeId = userDTO.getStoreId();
 
         log.info("===== 로그인 매장 발주 품목 상세 조회 =====");
         log.info("발주 번호: {}", orderId);
@@ -194,11 +196,11 @@ public class OrderRestController {
     @PostMapping("/api/v1/store/orders")
     public ResponseEntity<Map<String, Object>> addStoreOrder(
             @RequestBody OrderRegisterRequestDTO request,
-            @AuthenticationPrincipal AppUserDetails userDetails) {
+            @AuthUser UserDTO userDTO) {
 
         log.info("===== 로그인 매장 발주 등록 API =====");
-        log.info("로그인 회원 ID: {}", userDetails.getUserId());
-        log.info("로그인 매장 ID: {}", userDetails.getStoreId());
+        log.info("로그인 회원 ID: {}", userDTO.getUserId());
+        log.info("로그인 매장 ID: {}", userDTO.getStoreId());
 
         List<OrderDetailRequestDTO> items = request.getItems();
 
@@ -213,8 +215,8 @@ public class OrderRestController {
                 .orderAt(LocalDateTime.now())
                 .appAt(null)
                 .totalPrice(0)
-                .userId(userDetails.getUserId())
-                .storeId(userDetails.getStoreId())
+                .userId(userDTO.getUserId())
+                .storeId(userDTO.getStoreId())
                 .build();
 
         Long orderId = orderService.addOrder(order, items);
@@ -249,13 +251,14 @@ public class OrderRestController {
     @PutMapping("/api/v1/store/orders/dates")
     public ResponseEntity<Map<String, Object>> updateOrderDate(
             @RequestBody OrderDetailDateUpdateDTO dto,
-            @AuthenticationPrincipal AppUserDetails userDetails) {
+            @AuthUser UserDTO userDTO
+    ) {
 
         log.info("===== 직영점 발주 품목 날짜 수정 API =====");
         log.info("발주 상세 번호: {}", dto.getOrderDetailId());
 
         // 로그인한 사용자의 매장 ID
-        Long storeId = userDetails.getStoreId();
+        Long storeId = userDTO.getStoreId();
 
         log.info("로그인 매장 ID: {}", storeId);
 

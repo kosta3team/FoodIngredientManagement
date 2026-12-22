@@ -9,7 +9,7 @@ import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryDetailRespon
 import kr.swdl.foodingredientmanagement.inventory.dto.StoreInventoryListResponseDTO;
 import kr.swdl.foodingredientmanagement.inventory.dto.InventoryBatchResponseDTO;
 import kr.swdl.foodingredientmanagement.inventory.dto.InventoryDisposalRequestDTO;
-import kr.swdl.foodingredientmanagement.security.dto.UserDTO;
+import kr.swdl.foodingredientmanagement.user.dto.UserDTO;
 import kr.swdl.foodingredientmanagement.security.util.AuthUser;
 import kr.swdl.foodingredientmanagement.disposal.service.DisposalService;
 import kr.swdl.foodingredientmanagement.disposalcategory.service.DisposalCategoryService;
